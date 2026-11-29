@@ -120,6 +120,7 @@ function DeepInk:init()
     end
     self:onDispatcherRegisterActions()
     self.ui.menu:registerToMainMenu(self)
+    self:registerEdgeSwipe()
     if not G_reader_settings:isTrue("deep_ink_welcome_shown") then
         G_reader_settings:makeTrue("deep_ink_welcome_shown")
         UIManager:scheduleIn(1, function()
@@ -147,6 +148,98 @@ end
 
 function DeepInk:onReaderReady()
     Places.setPlace("book")
+end
+
+--[[--
+Bookshelves quick panel: swipe from the left edge of the screen (towards the
+right). Lists the bookshelves, the current book's own shelf first, so it's
+one swipe and one tap from a book to its shelf.
+--]]
+function DeepInk:showShelvesPanel()
+    local ButtonDialog = require("ui/widget/buttondialog")
+    local ReadCollection = require("readcollection")
+    local ui = self.ui
+    if not ui.collections then return end
+    local dialog
+    local function open(name)
+        UIManager:close(dialog)
+        ui.collections:onShowColl(name)
+    end
+
+    local current = {}
+    local file = ui.document and ui.document.file
+    if file then
+        current = ReadCollection:getCollectionsWithFile(file)
+    end
+    local names = {}
+    for name in pairs(ReadCollection.coll) do
+        table.insert(names, name)
+    end
+    table.sort(names, function(a, b)
+        local oa = ReadCollection.coll_settings[a] and ReadCollection.coll_settings[a].order or 0
+        local ob = ReadCollection.coll_settings[b] and ReadCollection.coll_settings[b].order or 0
+        return oa < ob
+    end)
+
+    local buttons = {}
+    -- the current book's shelves first
+    for _i, name in ipairs(names) do
+        if current[name] then
+            table.insert(buttons, {{
+                text = "▸ " .. ui.collections:getCollectionTitle(name),
+                callback = function() open(name) end,
+            }})
+        end
+    end
+    for _i, name in ipairs(names) do
+        if not current[name] then
+            table.insert(buttons, {{
+                text = ui.collections:getCollectionTitle(name),
+                callback = function() open(name) end,
+            }})
+        end
+    end
+    table.insert(buttons, {
+        {
+            text = _("My bookshelves"),
+            callback = function()
+                UIManager:close(dialog)
+                ui.collections:onShowCollList()
+            end,
+        },
+        {
+            text = _("Recently read"),
+            callback = function()
+                UIManager:close(dialog)
+                if ui.history then ui.history:onShowHist() end
+            end,
+        },
+    })
+    dialog = ButtonDialog:new{
+        title = _("Bookshelves"),
+        title_align = "center",
+        buttons = buttons,
+    }
+    UIManager:show(dialog)
+end
+
+function DeepInk:registerEdgeSwipe()
+    if not self.ui.registerTouchZones then return end
+    self.ui:registerTouchZones({
+        {
+            id = "deepink_shelves_edge_swipe",
+            ges = "swipe",
+            screen_zone = { ratio_x = 0, ratio_y = 0.05, ratio_w = 0.08, ratio_h = 0.9 },
+            overrides = { "paging_swipe", "rolling_swipe", "filemanager_swipe" },
+            handler = function(ges)
+                if ges.direction ~= "east" or not G_reader_settings:nilOrTrue("deep_ink_edge_shelves") then
+                    return false
+                end
+                self:showShelvesPanel()
+                return true
+            end,
+        },
+    })
 end
 
 function DeepInk:onPageUpdate()
@@ -496,6 +589,14 @@ function DeepInk:getShelvesMenu()
                     })
                 end
                 return items
+            end,
+        },
+        deepink_shelves_edge = {
+            text = _("Swipe from the left edge: bookshelves"),
+            help_text = _("Swipe from the left edge of the screen towards the right to open your bookshelves, with the current book's bookshelf first."),
+            checked_func = function() return G_reader_settings:nilOrTrue("deep_ink_edge_shelves") end,
+            callback = function()
+                G_reader_settings:flipNilOrTrue("deep_ink_edge_shelves")
             end,
         },
         deepink_shelves_favorites = {

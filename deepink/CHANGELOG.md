@@ -6,6 +6,10 @@ Cada versão vira uma pré-release própria no GitHub, com os APKs:
 
 Funciona a partir do Android 4.3. Os ajustes do Deep Immersion (DI) ficam na aba **Deep Ink**, o primeiro ícone do menu de cima (o "p" com a gota).
 
+## Beta 13 — 2026-11-30
+
+- **Atalho para as estantes pela borda esquerda:** durante a leitura, deslize o dedo a partir da borda esquerda da tela em direção ao centro. Abre um painel com as suas estantes, com a estante do livro atual em primeiro lugar (marcada com ▸), além de *My bookshelves* e *Recently read*. Um deslize e um toque levam do livro à estante dele. Pode ser desligado na aba Estantes.
+
 ## Beta 12 — 2026-11-30
 
 - **Navegação por deslize:** nas estantes, no explorador e nas listas, as setas de página da parte de baixo saíram. Deslize para a esquerda ou para a direita para trocar de página, como num carrossel. Os pontinhos (● ○ ○) mostram em que página você está, e a troca de página usa a transição e-ink.
