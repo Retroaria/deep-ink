@@ -6,6 +6,13 @@ Cada versão vira uma pré-release própria no GitHub, com os APKs:
 
 Funciona a partir do Android 4.3. Os ajustes do Deep Immersion (DI) ficam na aba **Deep Ink**, o primeiro ícone do menu de cima (o "p" com a gota).
 
+## Beta 11 — 2026-11-30
+
+- **Abre onde você parou:** o app volta ao último livro que estava aberto, na página em que estava; ou à última estante; ou ao explorador de arquivos, conforme o lugar em que você estava. A opção aparece como *where I left off* em *Start with*.
+- **Livros com linhas sobrepostas:** alguns EPUBs (convertidos com altura de linha fixa, como "Made in Japan") empilhavam as linhas quando a fonte era aumentada. O Deep Ink agora ignora a altura de linha da editora e usa o espaçamento do próprio app (ajuste *Ignore publisher line heights* ligado por padrão).
+- **Estante com nome repetido:** criar uma estante de uma pasta cujo nome já existe agora acrescenta os livros à estante existente, em vez de criar "Nome (2)".
+- O cabeçalho do explorador de arquivos mostra **Deep Ink** em vez de "KOReader".
+
 ## Beta 10 — 2026-11-30
 
 - **"Estantes" no lugar de "coleções":** em todo o app, as coleções do KOReader agora se chamam *Bookshelves* (inglês) e *Estantes* (português), nos menus, janelas e mensagens.

@@ -17,6 +17,26 @@ end
 local Dispatcher = require("dispatcher")
 local Immersion = require("deepink/immersion")
 local SleepScreen = require("deepink_sleepscreen")
+local Places = require("deepink/defaults")
+
+-- Remember the last bookshelf opened, to reopen it at startup.
+do
+    local FMColl = require("apps/filemanager/filemanagercollection")
+    if not FMColl._deepink_wrapped then
+        local orig_show_coll = FMColl.onShowColl
+        FMColl.onShowColl = function(coll_self, collection_name, ...)
+            local ReadCollection = require("readcollection")
+            Places.setPlace("shelf", collection_name or ReadCollection.default_collection_name)
+            return orig_show_coll(coll_self, collection_name, ...)
+        end
+        local orig_show_list = FMColl.onShowCollList
+        FMColl.onShowCollList = function(coll_self, ...)
+            Places.setPlace("shelves")
+            return orig_show_list(coll_self, ...)
+        end
+        FMColl._deepink_wrapped = true
+    end
+end
 local InfoMessage = require("ui/widget/infomessage")
 local SpinWidget = require("ui/widget/spinwidget")
 local UIManager = require("ui/uimanager")
@@ -72,6 +92,11 @@ function DeepInk:init()
     Immersion:loadSettings()
     Immersion:install(Device.screen)
     SleepScreen:setShowWhenLocked(sleepScreenEnabled())
+    if not self.ui.document then
+        -- Back in the file browser (e.g. a book was closed). Not set when
+        -- exiting from a book, so the book reopens next time.
+        Places.setPlace("filemanager")
+    end
     self:onDispatcherRegisterActions()
     self.ui.menu:registerToMainMenu(self)
     if not G_reader_settings:isTrue("deep_ink_welcome_shown") then
@@ -97,6 +122,10 @@ end
 
 local function redraw()
     UIManager:setDirty("all", "full")
+end
+
+function DeepInk:onReaderReady()
+    Places.setPlace("book")
 end
 
 function DeepInk:onPageUpdate()
@@ -372,21 +401,22 @@ local function newShelfFromFolder(ui)
         path = G_reader_settings:readSetting("home_dir"),
         select_file = false,
         onConfirm = function(folder)
-            local base = folder:match("([^/]+)/*$") or folder
-            local name = base
-            local n = 2
-            while ReadCollection.coll[name] do
-                name = T("%1 (%2)", base, n)
-                n = n + 1
+            local name = folder:match("([^/]+)/*$") or folder
+            -- A bookshelf with that name already exists: link the folder to it
+            -- and bring in its books, instead of creating "Name (2)".
+            local existed = ReadCollection.coll[name] ~= nil
+            if not existed then
+                ReadCollection:addCollection(name)
             end
-            ReadCollection:addCollection(name)
-            ReadCollection.coll_settings[name].folders = {
-                [folder] = { subfolders = true, scan_on_show = true },
-            }
+            local settings = ReadCollection.coll_settings[name]
+            settings.folders = settings.folders or {}
+            settings.folders[folder] = { subfolders = true, scan_on_show = true }
             local count = ReadCollection:updateCollectionFromFolder(name)
             ReadCollection:write({ [name] = true })
             UIManager:show(InfoMessage:new{
-                text = T(_("Bookshelf \"%1\" created with %2 books.\n\nBooks added to this folder later will appear on it too."), name, count),
+                text = existed
+                    and T(_("Bookshelf \"%1\" already existed: %2 new books added from the folder.\n\nBooks added to this folder later will appear on it too."), name, count)
+                    or T(_("Bookshelf \"%1\" created with %2 books.\n\nBooks added to this folder later will appear on it too."), name, count),
                 timeout = 4,
             })
             if ui.collections then

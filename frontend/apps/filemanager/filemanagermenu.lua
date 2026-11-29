@@ -979,6 +979,7 @@ end
 
 function FileManagerMenu:getStartWithMenuTable()
     local start_withs = {
+        { _("where I left off"), "deepink_resume" }, -- Deep Ink
         { _("file browser"), "filemanager" },
         { _("history"), "history" },
         { _("favorites"), "favorites" },

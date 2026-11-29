@@ -45,7 +45,7 @@ local Screen = Device.screen
 local T = ffiUtil.template
 
 local FileManager = InputContainer:extend{
-    title = _("KOReader"),
+    title = "Deep Ink", -- Deep Ink: app name in the file browser header
     active_widgets = nil, -- array
     root_path = lfs.currentdir(),
 

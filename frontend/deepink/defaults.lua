@@ -1,0 +1,44 @@
+--[[--
+Deep Ink: defaults applied once at startup (from reader.lua), so they also
+reach people who already had KOReader/Deep Ink settings.
+
+@module deepink.defaults
+--]]
+
+local Defaults = {}
+
+function Defaults.apply(settings)
+    -- Books converted with fixed line heights (e.g. "line-height: 14.4pt")
+    -- overlap their lines when the font is made bigger: ignore publisher
+    -- line heights, so the reader's own line spacing is used.
+    if not settings:isTrue("deep_ink_default_lineheight") then
+        local tweaks = settings:readSetting("style_tweaks")
+        if not tweaks then
+            tweaks = {}
+            local CssTweaks = require("ui/data/css_tweaks")
+            for k, v in pairs(CssTweaks.DEFAULT_GLOBAL_STYLE_TWEAKS) do tweaks[k] = v end
+        end
+        tweaks["lineheight_all_inherit"] = true
+        settings:saveSetting("style_tweaks", tweaks)
+        settings:makeTrue("deep_ink_default_lineheight")
+    end
+
+    -- Start where the user left off (book, bookshelf or file browser).
+    if not settings:isTrue("deep_ink_default_start") then
+        local start_with = settings:readSetting("start_with")
+        if start_with == nil or start_with == "filemanager" then
+            settings:saveSetting("start_with", "deepink_resume")
+        end
+        settings:makeTrue("deep_ink_default_start")
+    end
+end
+
+--- Remembers where the user is, for "deepink_resume".
+function Defaults.setPlace(place, shelf)
+    G_reader_settings:saveSetting("deep_ink_last_place", place)
+    if shelf then
+        G_reader_settings:saveSetting("deep_ink_last_shelf", shelf)
+    end
+end
+
+return Defaults

@@ -62,6 +62,8 @@ if lang_locale then
 end
 -- Deep Ink: "collections" are called bookshelves (estantes).
 require("deepink/terms").install(_)
+-- Deep Ink: one-time defaults (line heights, start where you left off).
+require("deepink/defaults").apply(G_reader_settings)
 
 -- Try to turn the C blitter on/off, and synchronize setting so that UI config reflects real state
 local bb = require("ffi/blitbuffer")
@@ -256,6 +258,14 @@ else
     local last_file = G_reader_settings:readSetting("lastfile")
     local start_with = G_reader_settings:readSetting("start_with") or "filemanager"
 
+    -- Deep Ink: "where I left off": the last book, the last bookshelf, or
+    -- the file browser, depending on where the user was.
+    local deepink_place
+    if start_with == "deepink_resume" then
+        deepink_place = G_reader_settings:readSetting("deep_ink_last_place")
+        start_with = deepink_place == "book" and "last" or "filemanager"
+    end
+
     local QuickStart = require("ui/quickstart")
     if not QuickStart:isShown() then
         start_with = "last"
@@ -299,6 +309,14 @@ else
             FileManager.instance.collections:onShowColl()
         elseif start_with == "folder_shortcuts" then
             FileManager.instance.folder_shortcuts:onShowFolderShortcutsDialog()
+        elseif deepink_place == "shelf" then
+            local ReadCollection = require("readcollection")
+            local shelf = G_reader_settings:readSetting("deep_ink_last_shelf")
+            if shelf and ReadCollection.coll[shelf] then
+                FileManager.instance.collections:onShowColl(shelf)
+            end
+        elseif deepink_place == "shelves" then
+            FileManager.instance.collections:onShowCollList()
         end
         exit_code = UIManager:run()
     end
