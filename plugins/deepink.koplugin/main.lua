@@ -327,17 +327,6 @@ function DeepInk:getMenu()
             if touchmenu_instance then touchmenu_instance:updateItems() end
         end,
     }
-    items.deepink_physical_keyboard = {
-        text = _("Physical keyboard shortcuts"),
-        help_text = _("Turn on only if you use a real Bluetooth/USB keyboard. Page turner remotes (e.g. AB Shutter) also identify as keyboards; with this off, they turn pages without making menus show keyboard shortcut letters. Restart Deep Ink after changing it."),
-        checked_func = function() return G_reader_settings:isTrue("deep_ink_physical_keyboard") end,
-        keep_menu_open = true,
-        callback = function(touchmenu_instance)
-            G_reader_settings:flipNilOrFalse("deep_ink_physical_keyboard")
-            if touchmenu_instance then touchmenu_instance:updateItems() end
-            UIManager:askForRestart()
-        end,
-    }
     items.deepink_reset = {
         text = _("Reset Deep Immersion settings"),
         keep_menu_open = true,
