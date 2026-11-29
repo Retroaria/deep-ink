@@ -17,6 +17,7 @@ local order = {
         "deepink_shelves_new",
         "deepink_shelves_layout",
         "deepink_shelves_edge",
+        "deepink_toc_edge",
         "----------------------------",
         "deepink_shelves_favorites",
         "deepink_shelves_recent",

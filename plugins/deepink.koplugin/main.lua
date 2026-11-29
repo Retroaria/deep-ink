@@ -239,6 +239,21 @@ function DeepInk:registerEdgeSwipe()
                 return true
             end,
         },
+        {
+            -- Right edge, towards the left: the book's chapters.
+            id = "deepink_toc_edge_swipe",
+            ges = "swipe",
+            screen_zone = { ratio_x = 0.92, ratio_y = 0.05, ratio_w = 0.08, ratio_h = 0.9 },
+            overrides = { "paging_swipe", "rolling_swipe" },
+            handler = function(ges)
+                if ges.direction ~= "west" or not self.ui.toc
+                        or not G_reader_settings:nilOrTrue("deep_ink_edge_toc") then
+                    return false
+                end
+                self.ui.toc:onShowToc()
+                return true
+            end,
+        },
     })
 end
 
@@ -599,6 +614,14 @@ function DeepInk:getShelvesMenu()
             checked_func = function() return G_reader_settings:nilOrTrue("deep_ink_edge_shelves") end,
             callback = function()
                 G_reader_settings:flipNilOrTrue("deep_ink_edge_shelves")
+            end,
+        },
+        deepink_toc_edge = {
+            text = _("Swipe from the right edge: chapters"),
+            help_text = _("While reading, swipe from the right edge of the screen towards the left to open the book's table of contents."),
+            checked_func = function() return G_reader_settings:nilOrTrue("deep_ink_edge_toc") end,
+            callback = function()
+                G_reader_settings:flipNilOrTrue("deep_ink_edge_toc")
             end,
         },
         deepink_shelves_favorites = {

@@ -8,6 +8,7 @@ Funciona a partir do Android 4.3. Os ajustes do Deep Immersion (DI) ficam na aba
 
 ## Beta 14 — 2026-11-30
 
+- **Capítulos pela borda direita:** durante a leitura, deslize a partir da borda direita da tela em direção ao centro para abrir o índice (capítulos) do livro. Pode ser desligado na aba Estantes, em *Swipe from the right edge: chapters*.
 - **Desbloqueio mais rápido:** sem senha no celular (bloqueio só por deslize), a tela do Deep Ink fecha no instante do deslize. Com PIN ou digital, ela fecha assim que o Android confirma o desbloqueio: o app verifica a cada 0,1 s (antes, a cada 0,5 s) e também no momento em que volta ao primeiro plano.
 
 ## Beta 13 — 2026-11-30
