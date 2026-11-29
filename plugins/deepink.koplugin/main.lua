@@ -36,6 +36,22 @@ do
         end
         FMColl._deepink_wrapped = true
     end
+    -- Bookshelves and file lists: turning a page gets the e-ink transition too.
+    local Menu = require("ui/widget/menu")
+    if not Menu._deepink_wrapped then
+        for _i, method in ipairs({ "onNextPage", "onPrevPage" }) do
+            local orig = Menu[method]
+            Menu[method] = function(menu_self, ...)
+                local page = menu_self.page
+                local ret = orig(menu_self, ...)
+                if menu_self.page ~= page then
+                    Immersion:notePageTurn()
+                end
+                return ret
+            end
+        end
+        Menu._deepink_wrapped = true
+    end
 end
 local InfoMessage = require("ui/widget/infomessage")
 local SpinWidget = require("ui/widget/spinwidget")
@@ -92,6 +108,11 @@ function DeepInk:init()
     Immersion:loadSettings()
     Immersion:install(Device.screen)
     SleepScreen:setShowWhenLocked(sleepScreenEnabled())
+    -- Folder navigation is locked to the home folder (see deepink/defaults.lua):
+    -- make sure there is one, the storage root on Android.
+    if G_reader_settings:isTrue("lock_home_folder") and not G_reader_settings:readSetting("home_dir") then
+        G_reader_settings:saveSetting("home_dir", Device.home_dir)
+    end
     if not self.ui.document then
         -- Back in the file browser (e.g. a book was closed). Not set when
         -- exiting from a book, so the book reopens next time.
@@ -442,6 +463,39 @@ function DeepInk:getShelvesMenu()
             help_text = _("Your bookshelves, with covers. Inside a bookshelf, open its menu to add a book or all books from a folder."),
             callback = function()
                 if ui.collections then ui.collections:onShowCollList() end
+            end,
+        },
+        deepink_shelves_layout = {
+            text = _("Covers per page"),
+            sub_item_table_func = function()
+                local BookInfoManager = require("bookinfomanager")
+                local layouts = {
+                    { 2, 1, _("Carousel: 2 large covers") },
+                    { 3, 2, _("Shelf: 3 × 2") },
+                    { 3, 3, _("Grid: 3 × 3") },
+                    { 4, 4, _("Small: 4 × 4") },
+                }
+                local items = {}
+                for idx = 1, #layouts do
+                    local l = layouts[idx]
+                    table.insert(items, {
+                        text = l[3],
+                        radio = true,
+                        checked_func = function()
+                            return (BookInfoManager:getSetting("nb_cols_portrait") or 3) == l[1]
+                               and (BookInfoManager:getSetting("nb_rows_portrait") or 3) == l[2]
+                        end,
+                        callback = function()
+                            BookInfoManager:saveSetting("nb_cols_portrait", l[1])
+                            BookInfoManager:saveSetting("nb_rows_portrait", l[2])
+                            UIManager:show(InfoMessage:new{
+                                text = _("Applies the next time a bookshelf or folder is opened. Swipe left or right to turn pages."),
+                                timeout = 3,
+                            })
+                        end,
+                    })
+                end
+                return items
             end,
         },
         deepink_shelves_favorites = {

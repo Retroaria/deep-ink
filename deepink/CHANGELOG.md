@@ -6,6 +6,12 @@ Cada versão vira uma pré-release própria no GitHub, com os APKs:
 
 Funciona a partir do Android 4.3. Os ajustes do Deep Immersion (DI) ficam na aba **Deep Ink**, o primeiro ícone do menu de cima (o "p" com a gota).
 
+## Beta 12 — 2026-11-30
+
+- **Navegação por deslize:** nas estantes, no explorador e nas listas, as setas de página da parte de baixo saíram. Deslize para a esquerda ou para a direita para trocar de página, como num carrossel. Os pontinhos (● ○ ○) mostram em que página você está, e a troca de página usa a transição e-ink.
+- **Capas por página:** na aba Estantes, *Covers per page* escolhe o formato: carrossel com 2 capas grandes, estante 3 × 2, grade 3 × 3 ou 4 × 4.
+- **Pastas mais fáceis:** o botão Voltar do Android agora sobe para a pasta anterior, e a navegação não passa mais da pasta inicial (Home) para as pastas de sistema do Android. Vale também para escolher a pasta de uma nova estante.
+
 ## Beta 11 — 2026-11-30
 
 - **Abre onde você parou:** o app volta ao último livro que estava aberto, na página em que estava; ou à última estante; ou ao explorador de arquivos, conforme o lugar em que você estava. A opção aparece como *where I left off* em *Start with*.

@@ -1057,6 +1057,25 @@ function Menu:updatePageInfo(select_number)
         self.page_info_first_chev:enableDisable(self.page > 1)
         self.page_info_last_chev:enableDisable(self.page < self.page_num)
         self.page_return_arrow:enableDisable(#self.paths > 0)
+        -- Deep Ink: on touch screens, pages are turned by swiping left/right;
+        -- the arrow buttons give way to page dots, like a carousel.
+        if Device:isTouchDevice() and G_reader_settings:nilOrTrue("deep_ink_swipe_nav") then
+            self.page_info_left_chev:hide()
+            self.page_info_right_chev:hide()
+            self.page_info_first_chev:hide()
+            self.page_info_last_chev:hide()
+            if self.page_num <= 1 then
+                self.page_info_text:setText("")
+            elseif self.page_num <= 12 then
+                local dots = {}
+                for i = 1, self.page_num do
+                    dots[i] = i == self.page and "●" or "○"
+                end
+                self.page_info_text:setText(table.concat(dots, " "))
+            else
+                self.page_info_text:setText(T("%1 / %2", self.page, self.page_num))
+            end
+        end
     else
         self.page_info_text:setText(_("No items"))
         self.page_info_text:disableWithoutDimming()

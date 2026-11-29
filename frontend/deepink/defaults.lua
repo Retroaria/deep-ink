@@ -23,6 +23,19 @@ function Defaults.apply(settings)
         settings:makeTrue("deep_ink_default_lineheight")
     end
 
+    -- Folder navigation: the Android back button goes to the parent folder,
+    -- and browsing can't go above the home folder (into Android's system
+    -- folders), which was confusing.
+    if not settings:isTrue("deep_ink_default_folders") then
+        if settings:readSetting("back_in_filemanager") == nil then
+            settings:saveSetting("back_in_filemanager", "parent_folder")
+        end
+        if settings:readSetting("lock_home_folder") == nil then
+            settings:makeTrue("lock_home_folder")
+        end
+        settings:makeTrue("deep_ink_default_folders")
+    end
+
     -- Start where the user left off (book, bookshelf or file browser).
     if not settings:isTrue("deep_ink_default_start") then
         local start_with = settings:readSetting("start_with")
