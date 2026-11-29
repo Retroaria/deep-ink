@@ -41,3 +41,5 @@ i18n
 /.cproject
 /.project
 .gitignore~
+# Deep Ink: generated at build time
+plugins/deepink.koplugin/version.txt

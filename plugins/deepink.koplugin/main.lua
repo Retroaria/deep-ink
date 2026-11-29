@@ -52,6 +52,18 @@ local PAPER_CHOICES = {
     { "warm",  _("Warm") },
 }
 
+-- "Deep Ink Beta 6", from version.txt written at build time.
+local function deepInkVersion()
+    local f = io.open(DeepInk.path .. "/version.txt", "r")
+    local raw = f and f:read("*a") or ""
+    if f then f:close() end
+    local number = raw:match("(%d+)")
+    if number then
+        return T(_("Deep Ink Beta %1"), number)
+    end
+    return _("Deep Ink (development build)")
+end
+
 local function sleepScreenEnabled()
     return G_reader_settings:nilOrTrue("deep_ink_sleep_screen")
 end
@@ -102,11 +114,10 @@ end
 
 function DeepInk:onResume()
     if not sleepScreenEnabled() then return end
+    -- Shown over the lock screen: never reveal the book before unlocking.
+    -- If the sleep screen is already up, it stays until the user swipes.
     if SleepScreen:isLocked() then
-        -- Shown over the lock screen: never reveal the book before unlocking.
         SleepScreen:show(self.path .. "/deepink-logo.png")
-    else
-        SleepScreen:onResume()
     end
 end
 
@@ -330,7 +341,7 @@ function DeepInk:getMenu()
         keep_menu_open = true,
         callback = function()
             UIManager:show(InfoMessage:new{
-                text = _([[Deep Ink is based on KOReader. Deep Immersion (DI) simulates an e-ink screen: lower pixel density, few gray levels, ink spread on letter edges, paper grain and the occasional refresh flash.
+                text = deepInkVersion() .. "\n\n" .. _([[Deep Ink is based on KOReader. Deep Immersion (DI) simulates an e-ink screen: lower pixel density, few gray levels, ink spread on letter edges, paper grain and the occasional refresh flash.
 
 Tip: assign "Toggle Deep Immersion" to a gesture (Settings → Taps and gestures → Gesture manager) to compare it with the normal screen in one tap.]]),
             })

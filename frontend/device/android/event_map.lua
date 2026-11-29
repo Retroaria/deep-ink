@@ -20,7 +20,7 @@ return {
     [60] = "Shift", -- SHIFT_RIGHT
     [62] = " ",     -- SPACE
     [63] = "Sym",   -- SYM
-    [66] = "Press", -- ENTER
+    [66] = "LPgFwd", -- ENTER (Deep Ink: second button of camera shutter remotes, e.g. AB Shutter3)
     [67] = "Del",   -- DEL
     [76] = "/",     -- SLASH
     [82] = "Menu",  -- MENU

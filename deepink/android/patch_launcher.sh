@@ -14,6 +14,9 @@ GRADLE="${LAUNCHER}/app/build.gradle"
 sed -i 's/applicationId "org.koreader.launcher"/applicationId "io.github.retroaria.deepink"/' "${GRADLE}"
 sed -i "/applicationIdSuffix = '.fdroid'/d" "${GRADLE}"
 
+# Version shown inside the app (Deep Ink tab > About Deep Ink).
+cp -v "${ROOT}/deepink/VERSION" "${ROOT}/plugins/deepink.koplugin/version.txt"
+
 # Sleep screen support: JNI methods used by plugins/deepink.koplugin.
 ACTIVITY="${LAUNCHER}/app/src/main/java/org/koreader/launcher/MainActivity.kt"
 if ! grep -q 'deepInkShowWhenLocked' "${ACTIVITY}"; then

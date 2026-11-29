@@ -22,6 +22,13 @@ else
     printf '%s\n' "${ANSI_MAGENTA}WARNING: cannot describe current git revision:${ANSI_RESET} ${out}" 1>&2
     version="v0000.00-0-g$(git rev-parse --short=10 @)"
     epoch_rev='@'
+    # Deep Ink: no upstream tags in the fork; derive the version from the
+    # beta number (deepink/VERSION, e.g. "beta-6") and the commit month,
+    # keeping KOReader's vYYYY.MM-N format: v2026.11-6-g<sha>.
+    if [[ -f deepink/VERSION ]]; then
+        deepink_number="$(tr -dc '0-9' <deepink/VERSION)"
+        version="v$(git show -s --format=format:%cd --date=format:%Y.%m HEAD)-${deepink_number:-0}-g$(git rev-parse --short=10 @)"
+    fi
 fi
 # Only append date if we're not on a whole version, like v2018.11.
 case "${version}" in *-*) version="${version}_${release_date}" ;; esac

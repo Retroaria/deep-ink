@@ -6,6 +6,12 @@ Cada versão vira uma pré-release própria no GitHub, com os APKs:
 
 Funciona a partir do Android 4.3. Os ajustes do Deep Immersion (DI) ficam na aba **Deep Ink**, o primeiro ícone do menu de cima (o "p" com a gota).
 
+## Beta 7 — 2026-11-30
+
+- **Tela de bloqueio espera o deslize:** ao ligar a tela, a tela do Deep Ink fica parada até você deslizar ou tocar, como a tela de descanso de um e-reader. Antes ela sumia sozinha em cerca de 1 segundo e voltava direto ao livro.
+- **Controle remoto de câmera (AB Shutter):** o segundo botão (o que envia "Enter") agora vira a página no sentido oposto ao botão principal (volume +). Os dois botões funcionam.
+- **Número da versão:** o Android (Informações do app) mostra "Deep Ink Beta 7 (v2026.11-7-…)", e *About Deep Ink* mostra "Deep Ink Beta 7". Antes aparecia "v0000.00".
+
 ## Beta 6 — 2026-11-24
 
 - **Tela de bloqueio do Deep Ink:** ao apagar a tela com o Deep Ink aberto, a tela do Deep Ink (logo, frase e créditos, em tons de cinza) aparece por cima do bloqueio do Android quando o aparelho é ligado de novo. Deslize ou toque para desbloquear (PIN ou digital, se houver) e voltar ao livro. O livro só aparece depois do desbloqueio. Pode ser desligada em *Deep Ink lock screen*.
