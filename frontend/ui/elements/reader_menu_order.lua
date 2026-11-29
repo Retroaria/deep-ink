@@ -3,6 +3,7 @@ local Device = require("device")
 local order = {
     ["KOMenu:menu_buttons"] = {
         "deepink", -- Deep Ink (Android only)
+        "deepink_shelves", -- Deep Ink bookshelves
         "navi",
         "typeset",
         "setting",
@@ -10,6 +11,11 @@ local order = {
         "search",
         "filemanager",
         "main",
+    },
+    deepink_shelves = {
+        "deepink_shelves_open",
+        "deepink_shelves_favorites",
+        "deepink_shelves_recent",
     },
     deepink = {
         "deepink_enable",
@@ -26,6 +32,7 @@ local order = {
         "deepink_flash",
         "----------------------------",
         "deepink_sleep_screen",
+        "deepink_physical_keyboard",
         "----------------------------",
         "deepink_reset",
         "deepink_about",

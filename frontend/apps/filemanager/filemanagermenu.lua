@@ -43,6 +43,7 @@ function FileManagerMenu:getDefaultMenuButtons()
         },
         -- items in top menu
         deepink = { icon = "appbar.deepink" }, -- Deep Ink
+        deepink_shelves = { icon = "appbar.deepink_shelves" }, -- Deep Ink bookshelves
         filemanager_settings = { icon = "appbar.filebrowser" },
         setting = { icon = "appbar.settings" },
         tools = { icon = "appbar.tools" },

@@ -327,6 +327,17 @@ function DeepInk:getMenu()
             if touchmenu_instance then touchmenu_instance:updateItems() end
         end,
     }
+    items.deepink_physical_keyboard = {
+        text = _("Physical keyboard shortcuts"),
+        help_text = _("Turn on only if you use a real Bluetooth/USB keyboard. Page turner remotes (e.g. AB Shutter) also identify as keyboards; with this off, they turn pages without making menus show keyboard shortcut letters. Restart Deep Ink after changing it."),
+        checked_func = function() return G_reader_settings:isTrue("deep_ink_physical_keyboard") end,
+        keep_menu_open = true,
+        callback = function(touchmenu_instance)
+            G_reader_settings:flipNilOrFalse("deep_ink_physical_keyboard")
+            if touchmenu_instance then touchmenu_instance:updateItems() end
+            UIManager:askForRestart()
+        end,
+    }
     items.deepink_reset = {
         text = _("Reset Deep Immersion settings"),
         keep_menu_open = true,
@@ -350,8 +361,37 @@ Tip: assign "Toggle Deep Immersion" to a gesture (Settings → Taps and gestures
     return items
 end
 
+-- Bookshelves: KOReader collections, shown with covers (mosaic).
+function DeepInk:getShelvesMenu()
+    local ui = self.ui
+    return {
+        deepink_shelves_open = {
+            text = _("My bookshelves"),
+            help_text = _("Each bookshelf is a collection. Use + to create one; inside a bookshelf, open its menu to add a book or all books from a folder."),
+            callback = function()
+                if ui.collections then ui.collections:onShowCollList() end
+            end,
+        },
+        deepink_shelves_favorites = {
+            text = _("Favorites"),
+            callback = function()
+                if ui.collections then ui.collections:onShowColl() end
+            end,
+        },
+        deepink_shelves_recent = {
+            text = _("Recently read"),
+            callback = function()
+                if ui.history then ui.history:onShowHist() end
+            end,
+        },
+    }
+end
+
 function DeepInk:addToMainMenu(menu_items)
     for key, item in pairs(self:getMenu()) do
+        menu_items[key] = item
+    end
+    for key, item in pairs(self:getShelvesMenu()) do
         menu_items[key] = item
     end
 end

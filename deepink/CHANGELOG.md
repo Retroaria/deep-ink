@@ -6,6 +6,11 @@ Cada versão vira uma pré-release própria no GitHub, com os APKs:
 
 Funciona a partir do Android 4.3. Os ajustes do Deep Immersion (DI) ficam na aba **Deep Ink**, o primeiro ícone do menu de cima (o "p" com a gota).
 
+## Beta 9 — 2026-11-30
+
+- **Aba Estantes no menu de cima:** um ícone novo (a estante de livros), logo depois do Deep Ink, abre as suas estantes em capas, sem a pasta de navegação "..". Cada estante é uma coleção: crie quantas quiser (português, inglês…) pelo botão **+**, e dentro dela use o menu para **adicionar um livro** ou **todos os livros de uma pasta**. Também dá acesso direto aos Favoritos e aos livros lidos recentemente.
+- **Controle AB Shutter sem letras nos menus:** o controle se apresenta ao Android como um teclado, e o app mostrava atalhos Q, W, E, R, T, Y nos menus mesmo depois de corrigir o layout, ao reconectar. Agora os atalhos só aparecem se você ligar *Physical keyboard shortcuts* na aba Deep Ink (para quem usa um teclado de verdade). O controle continua virando as páginas.
+
 ## Beta 8 — 2026-11-30
 
 - **Tela de bloqueio só desbloqueia deslizando:** um toque simples não faz mais nada.

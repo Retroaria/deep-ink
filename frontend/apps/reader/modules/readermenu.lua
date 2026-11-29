@@ -58,6 +58,7 @@ function ReaderMenu:getDefaultMenuButtons()
         },
         -- items in top menu
         deepink = { icon = "appbar.deepink" }, -- Deep Ink
+        deepink_shelves = { icon = "appbar.deepink_shelves" }, -- Deep Ink bookshelves
         navi = { icon = "appbar.navigation" },
         typeset = { icon = "appbar.typeset" },
         setting = { icon = "appbar.settings" },
