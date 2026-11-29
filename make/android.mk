@@ -1,8 +1,9 @@
 # Use the git commit count as the (integer) Android version code
 ANDROID_VERSION ?= $(shell git rev-list --count HEAD)
-# Deep Ink: human-readable version name, e.g. "Deep Ink Beta 6 (v2026.11-6-g…)".
+# Deep Ink: version name shown by Android, e.g. "beta7-v2026.11-7-g…".
+# No spaces or parentheses: it is also part of the APK file name.
 DEEPINK_BETA := $(shell tr -dc '0-9' <deepink/VERSION 2>/dev/null)
-ANDROID_NAME ?= Deep Ink Beta $(DEEPINK_BETA) ($(VERSION))
+ANDROID_NAME ?= beta$(DEEPINK_BETA)-$(VERSION)
 ANDROID_APK = koreader-android-$(ANDROID_ARCH)$(KODEDUG_SUFFIX)-$(ANDROID_NAME).apk
 
 # Run. {{{
