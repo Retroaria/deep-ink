@@ -261,6 +261,8 @@ function DeepInk:onResume()
     -- If the sleep screen is already up, it stays until the user swipes.
     if SleepScreen:isLocked() then
         SleepScreen:show(self.path .. "/deepink-logo.png")
+    else
+        SleepScreen:onResume()
     end
 end
 

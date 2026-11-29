@@ -6,6 +6,10 @@ Cada versão vira uma pré-release própria no GitHub, com os APKs:
 
 Funciona a partir do Android 4.3. Os ajustes do Deep Immersion (DI) ficam na aba **Deep Ink**, o primeiro ícone do menu de cima (o "p" com a gota).
 
+## Beta 14 — 2026-11-30
+
+- **Desbloqueio mais rápido:** sem senha no celular (bloqueio só por deslize), a tela do Deep Ink fecha no instante do deslize. Com PIN ou digital, ela fecha assim que o Android confirma o desbloqueio: o app verifica a cada 0,1 s (antes, a cada 0,5 s) e também no momento em que volta ao primeiro plano.
+
 ## Beta 13 — 2026-11-30
 
 - **Atalho para as estantes pela borda esquerda:** durante a leitura, deslize o dedo a partir da borda esquerda da tela em direção ao centro. Abre um painel com as suas estantes, com a estante do livro atual em primeiro lugar (marcada com ▸), além de *My bookshelves* e *Recently read*. Um deslize e um toque levam do livro à estante dele. Pode ser desligado na aba Estantes.

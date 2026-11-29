@@ -27,6 +27,12 @@
         }
     }
 
+    // Is there a PIN/pattern/password/fingerprint lock (not just a swipe)?
+    fun deepInkIsSecure(): Int {
+        val km = getSystemService(Context.KEYGUARD_SERVICE) as android.app.KeyguardManager
+        return if (km.isKeyguardSecure) 1 else 0
+    }
+
     fun deepInkIsLocked(): Int {
         val km = getSystemService(Context.KEYGUARD_SERVICE) as android.app.KeyguardManager
         return if (km.isKeyguardLocked) 1 else 0

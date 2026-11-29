@@ -80,6 +80,10 @@ function SleepScreen:isLocked()
     return jniInt("deepInkIsLocked") == 1
 end
 
+function SleepScreen:isSecure()
+    return jniInt("deepInkIsSecure") == 1
+end
+
 function SleepScreen:requestUnlock()
     jniVoid("deepInkDismissKeyguard", "()V")
 end
@@ -164,24 +168,33 @@ function SleepWidget:onCloseWidget()
 end
 
 function SleepWidget:unlock()
+    if self.unlocking then return true end
     if not SleepScreen:isLocked() then
         SleepScreen:hide()
         return true
     end
     SleepScreen:requestUnlock()
-    -- Close only once Android reports the device as unlocked.
+    if not SleepScreen:isSecure() then
+        -- Swipe-only lock: nothing private to protect, close right away.
+        SleepScreen:hide()
+        return true
+    end
+    -- PIN/fingerprint: close as soon as Android reports the device unlocked.
+    -- Checked quickly at first, then less often; also on resume (see hook).
+    self.unlocking = true
     local tries = 0
     local function check()
         tries = tries + 1
         if not SleepScreen.widget then return end
         if not SleepScreen:isLocked() then
             SleepScreen:hide()
-        elseif tries < 120 then
-            UIManager:scheduleIn(0.5, check)
+        elseif tries < 200 then
+            UIManager:scheduleIn(tries < 30 and 0.1 or 0.5, check)
+        else
+            self.unlocking = false
         end
     end
-    UIManager:unschedule(check)
-    UIManager:scheduleIn(0.5, check)
+    UIManager:scheduleIn(0.1, check)
     return true
 end
 
@@ -197,6 +210,14 @@ function SleepScreen:show(logo_path)
     -- Paint right away: the screen is turning off and the next thing the
     -- user sees, when it turns on, must already be this page.
     UIManager:forceRePaint()
+end
+
+--- After the user swiped and unlocked (e.g. typed the PIN), the app resumes:
+--- close right away instead of waiting for the next check.
+function SleepScreen:onResume()
+    if self.widget and self.widget.unlocking and not self:isLocked() then
+        self:hide()
+    end
 end
 
 function SleepScreen:hide()
