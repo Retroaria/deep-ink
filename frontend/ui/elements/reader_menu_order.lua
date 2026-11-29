@@ -26,6 +26,7 @@ local order = {
         "deepink_flash",
         "----------------------------",
         "deepink_sleep_screen",
+        "deepink_physical_keyboard",
         "----------------------------",
         "deepink_reset",
         "deepink_about",

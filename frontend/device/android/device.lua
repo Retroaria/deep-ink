@@ -259,8 +259,12 @@ function Device:init()
     end
 
     -- check if we have a keyboard
+    -- Deep Ink: Bluetooth page turners (e.g. AB Shutter3) present themselves
+    -- as QWERTY keyboards, which made menus show Q/W/E/R... shortcut letters.
+    -- Only treat a keyboard as such when the user opted in.
     if android.lib.AConfiguration_getKeyboard(android.app.config)
        == C.ACONFIGURATION_KEYBOARD_QWERTY
+       and G_reader_settings and G_reader_settings:isTrue("deep_ink_physical_keyboard")
     then
         self.hasKeyboard = yes
     end

@@ -6,6 +6,11 @@ Cada versão vira uma pré-release própria no GitHub, com os APKs:
 
 Funciona a partir do Android 4.3. Os ajustes do Deep Immersion (DI) ficam na aba **Deep Ink**, o primeiro ícone do menu de cima (o "p" com a gota).
 
+## Beta 8 — 2026-11-30
+
+- **Tela de bloqueio só desbloqueia deslizando:** um toque simples não faz mais nada.
+- **Controle AB Shutter sem letras nos menus:** o controle se apresenta ao Android como um teclado, e isso fazia o app mostrar atalhos Q, W, E, R, T, Y nos menus. Agora isso só acontece se você ligar *Physical keyboard shortcuts* na aba Deep Ink, para quem usa um teclado de verdade. O controle continua virando as páginas normalmente.
+
 ## Beta 7 — 2026-11-30
 
 - **Tela de bloqueio espera o deslize:** ao ligar a tela, a tela do Deep Ink fica parada até você deslizar ou tocar, como a tela de descanso de um e-reader. Antes ela sumia sozinha em cerca de 1 segundo e voltava direto ao livro.

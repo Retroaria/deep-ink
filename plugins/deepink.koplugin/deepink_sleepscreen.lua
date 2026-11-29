@@ -6,7 +6,7 @@ Android does not let apps intercept the power button, so this is how the
 - the activity is allowed to show over the lock screen (showWhenLocked);
 - when the screen turns off while Deep Ink is open, this widget is shown;
 - when the screen turns on again, it appears over Android's lock screen;
-- it stays until the user swipes or taps (like an e-reader sleep screen);
+- it stays until the user swipes (taps are ignored, like a lock screen);
   then Android is asked to unlock (PIN/fingerprint if set). The widget only
   closes once the device is really unlocked, so the book stays private.
 
@@ -185,9 +185,10 @@ function SleepWidget:unlock()
     return true
 end
 
-SleepWidget.onTap = SleepWidget.unlock
+-- Only a swipe unlocks, like a lock screen; taps are ignored.
 SleepWidget.onSwipe = SleepWidget.unlock
-SleepWidget.onHold = SleepWidget.unlock
+function SleepWidget:onTap() return true end
+function SleepWidget:onHold() return true end
 
 function SleepScreen:show(logo_path)
     if self.widget then return end
