@@ -14,6 +14,8 @@ local order = {
     },
     deepink_shelves = {
         "deepink_shelves_open",
+        "deepink_shelves_new",
+        "----------------------------",
         "deepink_shelves_favorites",
         "deepink_shelves_recent",
     },

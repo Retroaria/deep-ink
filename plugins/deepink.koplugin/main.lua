@@ -361,13 +361,55 @@ Tip: assign "Toggle Deep Immersion" to a gesture (Settings → Taps and gestures
     return items
 end
 
+-- New bookshelf from a folder: the folder name becomes the bookshelf name,
+-- all its books (subfolders included) are added, and the folder stays linked,
+-- so books copied there later show up on the shelf too.
+local function newShelfFromFolder(ui)
+    local PathChooser = require("ui/widget/pathchooser")
+    local ReadCollection = require("readcollection")
+    UIManager:show(PathChooser:new{
+        title = _("Choose the folder for the new bookshelf"),
+        path = G_reader_settings:readSetting("home_dir"),
+        select_file = false,
+        onConfirm = function(folder)
+            local base = folder:match("([^/]+)/*$") or folder
+            local name = base
+            local n = 2
+            while ReadCollection.coll[name] do
+                name = T("%1 (%2)", base, n)
+                n = n + 1
+            end
+            ReadCollection:addCollection(name)
+            ReadCollection.coll_settings[name].folders = {
+                [folder] = { subfolders = true, scan_on_show = true },
+            }
+            local count = ReadCollection:updateCollectionFromFolder(name)
+            ReadCollection:write({ [name] = true })
+            UIManager:show(InfoMessage:new{
+                text = T(_("Bookshelf \"%1\" created with %2 books.\n\nBooks added to this folder later will appear on it too."), name, count),
+                timeout = 4,
+            })
+            if ui.collections then
+                ui.collections:onShowColl(name)
+            end
+        end,
+    })
+end
+
 -- Bookshelves: KOReader collections, shown with covers (mosaic).
 function DeepInk:getShelvesMenu()
     local ui = self.ui
     return {
+        deepink_shelves_new = {
+            text = _("New bookshelf from folder"),
+            help_text = _("Pick a folder: it becomes a bookshelf with the same name and all its books."),
+            callback = function()
+                newShelfFromFolder(ui)
+            end,
+        },
         deepink_shelves_open = {
             text = _("My bookshelves"),
-            help_text = _("Each bookshelf is a collection. Use + to create one; inside a bookshelf, open its menu to add a book or all books from a folder."),
+            help_text = _("Your bookshelves, with covers. Inside a bookshelf, open its menu to add a book or all books from a folder."),
             callback = function()
                 if ui.collections then ui.collections:onShowCollList() end
             end,

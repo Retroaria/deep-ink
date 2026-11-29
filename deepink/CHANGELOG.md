@@ -6,6 +6,11 @@ Cada versão vira uma pré-release própria no GitHub, com os APKs:
 
 Funciona a partir do Android 4.3. Os ajustes do Deep Immersion (DI) ficam na aba **Deep Ink**, o primeiro ícone do menu de cima (o "p" com a gota).
 
+## Beta 10 — 2026-11-30
+
+- **"Estantes" no lugar de "coleções":** em todo o app, as coleções do KOReader agora se chamam *Bookshelves* (inglês) e *Estantes* (português), nos menus, janelas e mensagens.
+- **Nova estante a partir de uma pasta:** na aba Estantes, *New bookshelf from folder* pede uma pasta; a estante é criada com o nome da pasta e todos os livros dela (subpastas incluídas). A pasta fica vinculada: livros copiados para ela depois aparecem na estante automaticamente.
+
 ## Beta 9 — 2026-11-30
 
 - **Aba Estantes no menu de cima:** um ícone novo (a estante de livros), logo depois do Deep Ink, abre as suas estantes em capas, sem a pasta de navegação "..". Cada estante é uma coleção: crie quantas quiser (português, inglês…) pelo botão **+**, e dentro dela use o menu para **adicionar um livro** ou **todos os livros de uma pasta**. Também dá acesso direto aos Favoritos e aos livros lidos recentemente.

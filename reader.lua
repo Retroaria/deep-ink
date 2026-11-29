@@ -60,6 +60,8 @@ local _ = require("gettext")
 if lang_locale then
     _.changeLang(lang_locale)
 end
+-- Deep Ink: "collections" are called bookshelves (estantes).
+require("deepink/terms").install(_)
 
 -- Try to turn the C blitter on/off, and synchronize setting so that UI config reflects real state
 local bb = require("ffi/blitbuffer")
