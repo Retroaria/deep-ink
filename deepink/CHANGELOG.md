@@ -10,6 +10,7 @@ Funciona a partir do Android 4.3. Os ajustes do Deep Immersion (DI) ficam na aba
 
 - **Sem guia do KOReader:** o "Quickstart guide" (o livro de instruções que o KOReader abria na primeira vez) foi removido do app e do menu. Ao abrir o Deep Ink pela primeira vez, ou depois de reinstalar, a primeira tela é a de boas-vindas do Deep Ink, com o logo e o botão para criar a primeira estante.
 - Removido também o aviso sobre o Deep Immersion que aparecia na primeira abertura.
+- **Sem avisos ao ajustar a leitura:** mudar margens, tamanho da letra, espaçamento e os demais ajustes do menu de baixo não mostra mais o retângulo "Margens definidas…" no meio da tela; a mudança aparece direto na página.
 
 ## Beta 19 — 2026-11-30
 

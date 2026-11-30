@@ -44,8 +44,9 @@ local SOURCE_SOME = SOURCE_BOTTOM_MENU_FINE
 local SOURCE_MORE = SOURCE_SOME +
                     SOURCE_BOTTOM_MENU_MORE +
                     SOURCE_BOTTOM_MENU_PROGRESS
-local SOURCE_DEFAULT = SOURCE_MORE +
-                       SOURCE_DISPATCHER
+-- Deep Ink: no pop-ups while adjusting the bottom menu (margins, font size...):
+-- the change is visible on the page itself. Only gesture actions notify.
+local SOURCE_DEFAULT = SOURCE_DISPATCHER
 local SOURCE_ALL = SOURCE_BOTTOM_MENU +
                    SOURCE_DISPATCHER +
                    SOURCE_OTHER
