@@ -12,15 +12,17 @@ return {
     [21] = "Left",  -- DPAD_LEFT
     [22] = "Right", -- DPAD_RIGHT
     [23] = "Press", -- DPAD_CENTER
-    [24] = "LPgBack", -- VOLUME_UP
-    [25] = "LPgFwd",  -- VOLUME_DOWN
+    -- Deep Ink: VOLUME_UP (main button of Bluetooth page turners such as
+    -- AB Shutter3) turns forward by default; "Swap page-turn buttons" reverts.
+    [24] = "LPgFwd",  -- VOLUME_UP
+    [25] = "LPgBack", -- VOLUME_DOWN
     [27] = "Camera",  -- CAMERA
     [56] = ".",     -- PERIOD
     [59] = "Shift", -- SHIFT_LEFT
     [60] = "Shift", -- SHIFT_RIGHT
     [62] = " ",     -- SPACE
     [63] = "Sym",   -- SYM
-    [66] = "LPgFwd", -- ENTER (Deep Ink: second button of camera shutter remotes, e.g. AB Shutter3)
+    [66] = "LPgBack", -- ENTER (Deep Ink: second button of camera shutter remotes, e.g. AB Shutter3)
     [67] = "Del",   -- DEL
     [76] = "/",     -- SLASH
     [82] = "Menu",  -- MENU
