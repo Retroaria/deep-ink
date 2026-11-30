@@ -6,6 +6,11 @@ Cada versão vira uma pré-release própria no GitHub, com os APKs:
 
 Funciona a partir do Android 4.3. Os ajustes do Deep Immersion (DI) ficam na aba **Deep Ink**, o primeiro ícone do menu de cima (o "p" com a gota).
 
+## Beta 20 — 2026-11-30
+
+- **Sem guia do KOReader:** o "Quickstart guide" (o livro de instruções que o KOReader abria na primeira vez) foi removido do app e do menu. Ao abrir o Deep Ink pela primeira vez, ou depois de reinstalar, a primeira tela é a de boas-vindas do Deep Ink, com o logo e o botão para criar a primeira estante.
+- Removido também o aviso sobre o Deep Immersion que aparecia na primeira abertura.
+
 ## Beta 19 — 2026-11-30
 
 - **Um só layout para todos os livros:** o tamanho da letra, as margens, o espaçamento entre linhas, a fonte e os demais ajustes do menu de baixo, feitos em qualquer livro, valem para todos os livros (EPUB e outros formatos de texto). Não há mais configuração por livro nem "definir como padrão".

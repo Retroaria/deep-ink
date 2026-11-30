@@ -284,16 +284,6 @@ function DeepInk:init()
     self:onDispatcherRegisterActions()
     self.ui.menu:registerToMainMenu(self)
     self:registerEdgeSwipe()
-    if not G_reader_settings:isTrue("deep_ink_welcome_shown") then
-        G_reader_settings:makeTrue("deep_ink_welcome_shown")
-        UIManager:scheduleIn(1, function()
-            UIManager:show(InfoMessage:new{
-                text = T(_("Deep Immersion is %1.\n\nDeep Ink tab: the first icon in the top menu"),
-                    Immersion:isEnabled() and _("on") or _("off")),
-                timeout = 6,
-            })
-        end)
-    end
 end
 
 function DeepInk:onDispatcherRegisterActions()

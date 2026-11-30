@@ -267,11 +267,8 @@ else
         start_with_deepink_home = deepink_place ~= "shelf" and deepink_place ~= "book"
     end
 
-    local QuickStart = require("ui/quickstart")
-    if not QuickStart:isShown() then
-        start_with = "last"
-        last_file = QuickStart:getQuickStart()
-    end
+    -- Deep Ink: no KOReader Quickstart guide. The first screen is the
+    -- Deep Ink welcome ("create your first bookshelf").
 
     if start_with == "last" and last_file and lfs.attributes(last_file, "mode") ~= "file" then
         local function retryLastFile()

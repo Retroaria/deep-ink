@@ -272,7 +272,6 @@ local order = {
         "exit_menu",
     },
     help = {
-        "quickstart_guide",
         "----------------------------",
         "search_menu",
         "----------------------------",
