@@ -69,6 +69,20 @@ do
         end
         ReadCollection._deepink_wrapped = true
     end
+    -- The house icon of the file browser goes to the bookshelves: they are
+    -- Deep Ink's home. (Hold it for the file browser's folder menu.)
+    local FileManager = require("apps/filemanager/filemanager")
+    if not FileManager._deepink_wrapped then
+        local orig_home = FileManager.onHome
+        FileManager.onHome = function(fm_self, ...)
+            if fm_self.collections and G_reader_settings:nilOrTrue("deep_ink_home_shelves") then
+                fm_self.collections:onShowCollList()
+                return true
+            end
+            return orig_home(fm_self, ...)
+        end
+        FileManager._deepink_wrapped = true
+    end
     -- Bookshelves and file lists: turning a page gets the e-ink transition too.
     local Menu = require("ui/widget/menu")
     if not Menu._deepink_wrapped then
@@ -147,10 +161,27 @@ function DeepInk:init()
         G_reader_settings:saveSetting("home_dir", Device.home_dir)
     end
     if not self.ui.document then
-        -- Back in the file browser (e.g. a book was closed). Not set when
-        -- exiting from a book, so the book reopens next time.
-        Places.setPlace("filemanager")
+        -- Back from a book: return to its bookshelf (or the bookshelves),
+        -- not to Android's folders. At app start, reader.lua decides.
+        local coming_from_book = G_reader_settings:readSetting("deep_ink_last_place") == "book"
+            and DeepInk.started
+        if coming_from_book and G_reader_settings:nilOrTrue("deep_ink_home_shelves") then
+            local ui = self.ui
+            UIManager:nextTick(function()
+                if not ui.collections then return end
+                local ReadCollection = require("readcollection")
+                local shelf = G_reader_settings:readSetting("deep_ink_last_shelf")
+                if shelf and ReadCollection.coll[shelf] then
+                    ui.collections:onShowColl(shelf)
+                else
+                    ui.collections:onShowCollList()
+                end
+            end)
+        else
+            Places.setPlace("filemanager")
+        end
     end
+    DeepInk.started = true
     self:onDispatcherRegisterActions()
     self.ui.menu:registerToMainMenu(self)
     self:registerEdgeSwipe()

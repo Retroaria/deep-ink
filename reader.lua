@@ -260,10 +260,11 @@ else
 
     -- Deep Ink: "where I left off": the last book, the last bookshelf, or
     -- the file browser, depending on where the user was.
-    local deepink_place
+    local deepink_place, start_with_deepink_home
     if start_with == "deepink_resume" then
         deepink_place = G_reader_settings:readSetting("deep_ink_last_place")
         start_with = deepink_place == "book" and "last" or "filemanager"
+        start_with_deepink_home = deepink_place ~= "shelf" and deepink_place ~= "book"
     end
 
     local QuickStart = require("ui/quickstart")
@@ -314,8 +315,11 @@ else
             local shelf = G_reader_settings:readSetting("deep_ink_last_shelf")
             if shelf and ReadCollection.coll[shelf] then
                 FileManager.instance.collections:onShowColl(shelf)
+            else
+                FileManager.instance.collections:onShowCollList()
             end
-        elseif deepink_place == "shelves" then
+        elseif deepink_place == "shelves" or start_with_deepink_home then
+            -- Deep Ink: the bookshelves are home, not Android's folders.
             FileManager.instance.collections:onShowCollList()
         end
         exit_code = UIManager:run()

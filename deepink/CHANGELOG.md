@@ -8,6 +8,7 @@ Funciona a partir do Android 4.3. Os ajustes do Deep Immersion (DI) ficam na aba
 
 ## Beta 16 — 2026-11-30
 
+- **As estantes são a Home do Deep Ink:** o app abre nas estantes (ou no livro que você estava lendo), e não mais na lista de pastas do Android. O ícone da casinha leva às estantes, e fechar um livro volta para a estante dele. O explorador de arquivos continua disponível: é a tela que aparece ao fechar as estantes (botão Voltar ou X).
 - **Estante espelha a pasta:** uma estante criada com *New bookshelf from folder* agora mostra exatamente os livros que estão na pasta. Livros apagados, renomeados ou tirados da pasta também saem da estante (antes ela só acrescentava, e entradas antigas podiam aparecer em dobro). Para estantes criadas antes desta versão, basta criá-las de novo a partir da pasta.
 
 ## Beta 15 — 2026-11-30
