@@ -23,6 +23,7 @@ local Places = require("deepink/defaults")
 do
     local FMColl = require("apps/filemanager/filemanagercollection")
     if not FMColl._deepink_wrapped then
+        local UIManager = require("ui/uimanager")
         local GestureRange = require("ui/gesturerange")
         local Geom = require("ui/geometry")
         local function homeMode()
