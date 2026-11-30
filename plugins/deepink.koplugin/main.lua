@@ -36,6 +36,39 @@ do
         end
         FMColl._deepink_wrapped = true
     end
+    -- Bookshelves made from a folder mirror it: books deleted, renamed or
+    -- moved out of the folder also leave the shelf (KOReader only adds).
+    local ReadCollection = require("readcollection")
+    if not ReadCollection._deepink_wrapped then
+        local lfs = require("libs/libkoreader-lfs")
+        local ffiUtil = require("ffi/util")
+        local orig_update = ReadCollection.updateCollectionFromFolder
+        ReadCollection.updateCollectionFromFolder = function(rc, name, folders, is_showing)
+            local count = orig_update(rc, name, folders, is_showing)
+            local settings = rc.coll_settings[name]
+            local coll = rc.coll[name]
+            if settings and settings.deepink_mirror and settings.folders and coll then
+                local roots = {}
+                for folder in pairs(settings.folders) do
+                    table.insert(roots, (ffiUtil.realpath(folder) or folder):gsub("/*$", "") .. "/")
+                end
+                local removed = false
+                for file in pairs(coll) do
+                    local inside = false
+                    for _i, root in ipairs(roots) do
+                        if file:sub(1, #root) == root then inside = true break end
+                    end
+                    if not inside or lfs.attributes(file, "mode") ~= "file" then
+                        coll[file] = nil
+                        removed = true
+                    end
+                end
+                if removed then rc:write({ [name] = true }) end
+            end
+            return count
+        end
+        ReadCollection._deepink_wrapped = true
+    end
     -- Bookshelves and file lists: turning a page gets the e-ink transition too.
     local Menu = require("ui/widget/menu")
     if not Menu._deepink_wrapped then
@@ -553,6 +586,7 @@ local function newShelfFromFolder(ui)
             local settings = ReadCollection.coll_settings[name]
             settings.folders = settings.folders or {}
             settings.folders[folder] = { subfolders = true, scan_on_show = true }
+            settings.deepink_mirror = true -- shelf shows exactly the folder's books
             local count = ReadCollection:updateCollectionFromFolder(name)
             ReadCollection:write({ [name] = true })
             UIManager:show(InfoMessage:new{

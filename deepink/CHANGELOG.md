@@ -6,6 +6,10 @@ Cada versão vira uma pré-release própria no GitHub, com os APKs:
 
 Funciona a partir do Android 4.3. Os ajustes do Deep Immersion (DI) ficam na aba **Deep Ink**, o primeiro ícone do menu de cima (o "p" com a gota).
 
+## Beta 16 — 2026-11-30
+
+- **Estante espelha a pasta:** uma estante criada com *New bookshelf from folder* agora mostra exatamente os livros que estão na pasta. Livros apagados, renomeados ou tirados da pasta também saem da estante (antes ela só acrescentava, e entradas antigas podiam aparecer em dobro). Para estantes criadas antes desta versão, basta criá-las de novo a partir da pasta.
+
 ## Beta 15 — 2026-11-30
 
 - **Inverter os botões do controle:** nova opção na aba Deep Ink, *Swap page-turn buttons (remote control)*. Se os botões do controle Bluetooth (AB Shutter) ou as teclas de volume virarem a página no sentido errado, um toque aqui inverte os dois. A escolha fica salva.
