@@ -19,7 +19,21 @@ function DataStorage:getDataDir()
     if os.getenv("KO_HOME") then
         data_dir = os.getenv("KO_HOME")
     elseif isAndroid then
-        data_dir = android.getExternalStoragePath() .. "/koreader"
+        -- Deep Ink: keep settings, bookshelves and reading data in the app's
+        -- own storage, which Android deletes when the app is uninstalled
+        -- (KOReader uses /sdcard/koreader, shared and never cleaned up).
+        local ok, dir = pcall(function()
+            return android.jni:context(android.app.activity.vm, function(jni)
+                local path = jni:callObjectMethod(android.app.activity.clazz,
+                    "deepInkDataDir", "()Ljava/lang/String;")
+                return jni:to_string(path)
+            end)
+        end)
+        if ok and type(dir) == "string" and dir ~= "" and dir ~= "null" then
+            data_dir = dir
+        else
+            data_dir = android.getExternalStoragePath() .. "/deep-ink"
+        end
     elseif os.getenv("UBUNTU_APPLICATION_ISOLATION") then
         local app_id = os.getenv("APP_ID")
         local package_name = app_id:match("^(.-)_")

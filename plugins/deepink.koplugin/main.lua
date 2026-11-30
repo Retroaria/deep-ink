@@ -19,6 +19,20 @@ local Immersion = require("deepink/immersion")
 local SleepScreen = require("deepink_sleepscreen")
 local Places = require("deepink/defaults")
 
+local PLUGIN_DIR = debug.getinfo(1, "S").source:match("^@(.*)/[^/]*$") or "plugins/deepink.koplugin"
+local LOGO = PLUGIN_DIR .. "/deepink-logo.png"
+local newShelfFromFolder -- defined below; a bookshelf is always created from a folder
+local welcome_widget
+
+local function shelfCount()
+    local ReadCollection = require("readcollection")
+    local n = 0
+    for name in pairs(ReadCollection.coll) do
+        if name ~= ReadCollection.default_collection_name then n = n + 1 end
+    end
+    return n
+end
+
 -- Remember the last bookshelf opened, to reopen it at startup.
 do
     local FMColl = require("apps/filemanager/filemanagercollection")
@@ -71,9 +85,33 @@ do
             end
             return ret
         end
+        -- Creating a bookshelf always means choosing a folder (its name
+        -- becomes the bookshelf's name): no empty, hand-named bookshelves.
+        FMColl.addCollection = function(coll_self)
+            newShelfFromFolder(coll_self.ui)
+        end
+
         local orig_show_list = FMColl.onShowCollList
         FMColl.onShowCollList = function(coll_self, file_or_selected, ...)
             if file_or_selected == nil then Places.setPlace("shelves") end
+            -- No bookshelf yet: a welcome screen instead of an empty list.
+            if file_or_selected == nil and homeMode() and shelfCount() == 0 then
+                if not welcome_widget then
+                    local Welcome = require("deepink_welcome")
+                    local ui = coll_self.ui
+                    welcome_widget = Welcome:new{
+                        logo_path = LOGO,
+                        on_create = function() newShelfFromFolder(ui) end,
+                        on_exit = function()
+                            welcome_widget = nil
+                            if ui and ui.onClose then ui:onClose() end
+                        end,
+                    }
+                    addTopMenuGesture(welcome_widget, ui)
+                    UIManager:show(welcome_widget)
+                end
+                return true
+            end
             local ret = orig_show_list(coll_self, file_or_selected, ...)
             local m = coll_self.coll_list
             if m and file_or_selected == nil and homeMode() then
@@ -660,7 +698,7 @@ end
 -- New bookshelf from a folder: the folder name becomes the bookshelf name,
 -- all its books (subfolders included) are added, and the folder stays linked,
 -- so books copied there later show up on the shelf too.
-local function newShelfFromFolder(ui)
+newShelfFromFolder = function(ui)
     local PathChooser = require("ui/widget/pathchooser")
     local ReadCollection = require("readcollection")
     UIManager:show(PathChooser:new{
@@ -687,7 +725,14 @@ local function newShelfFromFolder(ui)
                     or T(_("Bookshelf \"%1\" created with %2 books.\n\nBooks added to this folder later will appear on it too."), name, count),
                 timeout = 4,
             })
+            if welcome_widget then
+                UIManager:close(welcome_widget)
+                welcome_widget = nil
+            end
             if ui.collections then
+                if ui.collections.coll_list then
+                    ui.collections:updateCollListItemTable(true)
+                end
                 ui.collections:onShowColl(name)
             end
         end,
@@ -759,12 +804,6 @@ function DeepInk:getShelvesMenu()
             checked_func = function() return G_reader_settings:nilOrTrue("deep_ink_edge_toc") end,
             callback = function()
                 G_reader_settings:flipNilOrTrue("deep_ink_edge_toc")
-            end,
-        },
-        deepink_shelves_favorites = {
-            text = _("Favorites"),
-            callback = function()
-                if ui.collections then ui.collections:onShowColl() end
             end,
         },
         deepink_shelves_recent = {

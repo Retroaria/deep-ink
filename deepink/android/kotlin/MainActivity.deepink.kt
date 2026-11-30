@@ -27,6 +27,12 @@
         }
     }
 
+    // App-specific storage (Android/data/<package>/files): removed with the app,
+    // so uninstalling Deep Ink leaves nothing behind.
+    fun deepInkDataDir(): String {
+        return getExternalFilesDir(null)?.absolutePath ?: filesDir.absolutePath
+    }
+
     // Is there a PIN/pattern/password/fingerprint lock (not just a swipe)?
     fun deepInkIsSecure(): Int {
         val km = getSystemService(Context.KEYGUARD_SERVICE) as android.app.KeyguardManager

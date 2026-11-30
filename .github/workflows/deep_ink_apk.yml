@@ -31,7 +31,7 @@ jobs:
           fetch-depth: 1
           show-progress: false
       - name: Luacheck
-        run: luacheck frontend/deepink plugins/deepink.koplugin frontend/ui/elements/reader_menu_order.lua frontend/ui/elements/filemanager_menu_order.lua
+        run: luacheck frontend/deepink plugins/deepink.koplugin frontend/ui/elements/reader_menu_order.lua frontend/ui/elements/filemanager_menu_order.lua datastorage.lua reader.lua frontend/apps/filemanager/filemanagercollection.lua frontend/ui/widget/menu.lua
 
   build:
     name: Build

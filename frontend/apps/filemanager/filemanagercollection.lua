@@ -890,6 +890,9 @@ function FileManagerCollection:updateCollListItemTable(do_init, item_number)
     if do_init then
         item_table = {}
         for coll_name in pairs(ReadCollection.coll) do
+          -- Deep Ink: bookshelves are folders; the built-in "Favorites"
+          -- collection is not one of them (still offered when selecting).
+          if self.selected_collections or coll_name ~= ReadCollection.default_collection_name then
             local mandatory
             if self.selected_collections then
                 mandatory = self.selected_collections[coll_name] and self.checkmark or "  "
@@ -903,6 +906,7 @@ function FileManagerCollection:updateCollListItemTable(do_init, item_number)
                 name      = coll_name,
                 order     = ReadCollection.coll_settings[coll_name].order,
             })
+          end
         end
         if #item_table > 1 then
             table.sort(item_table, function(v1, v2) return v1.order < v2.order end)

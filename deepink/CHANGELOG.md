@@ -6,6 +6,13 @@ Cada versão vira uma pré-release própria no GitHub, com os APKs:
 
 Funciona a partir do Android 4.3. Os ajustes do Deep Immersion (DI) ficam na aba **Deep Ink**, o primeiro ícone do menu de cima (o "p" com a gota).
 
+## Beta 18 — 2026-11-30
+
+- **Desinstalar apaga tudo:** configurações, estantes, histórico e dados de leitura agora ficam no armazenamento do próprio app (Android/data), que o Android apaga ao desinstalar. Antes ficavam na pasta "koreader" da memória, compartilhada com o KOReader e nunca apagada; era de lá que vinha a estante "Português" com 24 livros. Nada mais é gravado nas pastas dos livros.
+- **Estante = pasta, sempre:** criar uma estante (pelo **+** ou pela aba Estantes) é sempre escolher uma pasta; o nome da pasta vira o nome da estante. Para adicionar livros, basta copiá-los para a pasta.
+- **Tela de boas-vindas:** sem nenhuma estante, o app mostra o logo, uma explicação curta e o botão *Criar a primeira estante*, em vez de uma tela vazia.
+- A coleção "Favoritos" do KOReader não aparece mais entre as estantes.
+
 ## Beta 17 — 2026-11-30
 
 - **Sem explorador de arquivos no caminho:** as estantes são a tela principal e não há mais nada "por baixo". Fechar uma estante volta para a lista de estantes; sair da lista de estantes (Voltar ou X) fecha o app, como em qualquer tela inicial do Android. O explorador só aparece quando é preciso escolher uma pasta ou um livro (nova estante, adicionar livro).

@@ -36,6 +36,12 @@ function Defaults.apply(settings)
         settings:makeTrue("deep_ink_default_folders")
     end
 
+    -- Book settings (.sdr) are kept in the app's own storage, not next to
+    -- the books, so nothing is left in the book folders.
+    if settings:readSetting("document_metadata_folder") == nil then
+        settings:saveSetting("document_metadata_folder", "dir")
+    end
+
     -- Start where the user left off (book, bookshelf or file browser).
     if not settings:isTrue("deep_ink_default_start") then
         local start_with = settings:readSetting("start_with")
