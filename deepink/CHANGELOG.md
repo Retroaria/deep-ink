@@ -6,6 +6,11 @@ Cada versão vira uma pré-release própria no GitHub, com os APKs:
 
 Funciona a partir do Android 4.3. Os ajustes do Deep Immersion (DI) ficam na aba **Deep Ink**, o primeiro ícone do menu de cima (o "p" com a gota).
 
+## Beta 17 — 2026-11-30
+
+- **Sem explorador de arquivos no caminho:** as estantes são a tela principal e não há mais nada "por baixo". Fechar uma estante volta para a lista de estantes; sair da lista de estantes (Voltar ou X) fecha o app, como em qualquer tela inicial do Android. O explorador só aparece quando é preciso escolher uma pasta ou um livro (nova estante, adicionar livro).
+- **Menu de cima nas estantes:** deslize para baixo a partir do topo da tela, ou toque no título, para abrir o menu (Deep Ink, Estantes, configurações), como na leitura.
+
 ## Beta 16 — 2026-11-30
 
 - **As estantes são a Home do Deep Ink:** o app abre nas estantes (ou no livro que você estava lendo), e não mais na lista de pastas do Android. O ícone da casinha leva às estantes, e fechar um livro volta para a estante dele. O explorador de arquivos continua disponível: é a tela que aparece ao fechar as estantes (botão Voltar ou X).

@@ -23,16 +23,76 @@ local Places = require("deepink/defaults")
 do
     local FMColl = require("apps/filemanager/filemanagercollection")
     if not FMColl._deepink_wrapped then
+        local GestureRange = require("ui/gesturerange")
+        local Geom = require("ui/geometry")
+        local function homeMode()
+            return G_reader_settings:nilOrTrue("deep_ink_home_shelves")
+        end
+        -- The bookshelves replace the file browser: a swipe down from the top
+        -- (or a tap on the title) opens the top menu, as in the file browser.
+        local function addTopMenuGesture(menu_widget, ui)
+            if not ui or not ui.menu or not ui.menu.onShowMenu then return end
+            local screen = Device.screen
+            local w, h = screen:getWidth(), screen:getHeight()
+            local band = Geom:new{ x = math.floor(w * 0.18), y = 0, w = math.floor(w * 0.64), h = math.floor(h * 0.08) }
+            menu_widget.ges_events = menu_widget.ges_events or {}
+            menu_widget.ges_events.DeepInkTopTap = { GestureRange:new{ ges = "tap", range = band } }
+            menu_widget.ges_events.DeepInkTopSwipe = { GestureRange:new{ ges = "swipe", range = band } }
+            menu_widget.onDeepInkTopTap = function()
+                ui.menu:onShowMenu()
+                return true
+            end
+            menu_widget.onDeepInkTopSwipe = function(_self, _arg, ges)
+                if ges.direction ~= "south" then return false end
+                ui.menu:onShowMenu()
+                return true
+            end
+        end
+
         local orig_show_coll = FMColl.onShowColl
         FMColl.onShowColl = function(coll_self, collection_name, ...)
             local ReadCollection = require("readcollection")
             Places.setPlace("shelf", collection_name or ReadCollection.default_collection_name)
-            return orig_show_coll(coll_self, collection_name, ...)
+            local ret = orig_show_coll(coll_self, collection_name, ...)
+            local m = coll_self.booklist_menu
+            if m and homeMode() then
+                addTopMenuGesture(m, coll_self.ui)
+                -- Closing a bookshelf goes back to the bookshelves, never to
+                -- the folders. (Opening a book closes it differently.)
+                local orig_close_all = m.onCloseAllMenus
+                m.onCloseAllMenus = function(menu_self, ...)
+                    local r = orig_close_all(menu_self, ...)
+                    if not coll_self.coll_list then
+                        coll_self:onShowCollList()
+                    end
+                    return r
+                end
+            end
+            return ret
         end
         local orig_show_list = FMColl.onShowCollList
-        FMColl.onShowCollList = function(coll_self, ...)
-            Places.setPlace("shelves")
-            return orig_show_list(coll_self, ...)
+        FMColl.onShowCollList = function(coll_self, file_or_selected, ...)
+            if file_or_selected == nil then Places.setPlace("shelves") end
+            local ret = orig_show_list(coll_self, file_or_selected, ...)
+            local m = coll_self.coll_list
+            if m and file_or_selected == nil and homeMode() then
+                addTopMenuGesture(m, coll_self.ui)
+                -- The bookshelves are the root: leaving them leaves the app
+                -- (like Android's back on any home screen), no file browser.
+                m.onCloseAllMenus = function()
+                    if coll_self.booklist_menu then
+                        UIManager:close(m)
+                        coll_self.coll_list = nil
+                        return true
+                    end
+                    local ui = coll_self.ui
+                    UIManager:close(m)
+                    coll_self.coll_list = nil
+                    if ui and ui.onClose then ui:onClose() end
+                    return true
+                end
+            end
+            return ret
         end
         FMColl._deepink_wrapped = true
     end
