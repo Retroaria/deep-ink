@@ -185,8 +185,17 @@ function ReaderConfig:onCloseConfigMenu()
     end
 end
 
+-- Deep Ink: for reflowable books (EPUB etc., "copt"), the layout set in any
+-- book (font size, margins, spacing...) is the layout of every book.
+local function sharedLayout(prefix)
+    return prefix == "copt" and G_reader_settings:nilOrTrue("deep_ink_shared_layout")
+end
+
 function ReaderConfig:onReadSettings(config)
     self.configurable:loadSettings(config, self.options.prefix.."_")
+    if sharedLayout(self.options.prefix) then
+        self.configurable:loadSettings(G_reader_settings, self.options.prefix.."_")
+    end
     local config_panel_index = config:readSetting("config_panel_index")
     if config_panel_index then
         config_panel_index = math.min(config_panel_index, #self.options)
@@ -196,6 +205,9 @@ end
 
 function ReaderConfig:onSaveSettings()
     self.configurable:saveSettings(self.ui.doc_settings, self.options.prefix.."_")
+    if sharedLayout(self.options.prefix) then
+        self.configurable:saveSettings(G_reader_settings, self.options.prefix.."_")
+    end
     self.ui.doc_settings:saveSetting("config_panel_index", self.last_panel_index)
 end
 

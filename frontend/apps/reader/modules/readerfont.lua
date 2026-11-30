@@ -159,7 +159,10 @@ function ReaderFont:onSetDimensions(dimen)
 end
 
 function ReaderFont:onReadSettings(config)
-    self.font_face = config:readSetting("font_face")
+    -- Deep Ink: the font chosen in any book is the font of every book.
+    local shared = G_reader_settings:nilOrTrue("deep_ink_shared_layout")
+    self.font_face = (shared and G_reader_settings:readSetting("cre_font"))
+                  or config:readSetting("font_face")
                   or G_reader_settings:readSetting("cre_font")
                   or self.ui.document.default_font
     self.ui.document:setFontFace(self.font_face)
@@ -207,6 +210,9 @@ end
 
 function ReaderFont:onSaveSettings()
     self.ui.doc_settings:saveSetting("font_face", self.font_face)
+    if G_reader_settings:nilOrTrue("deep_ink_shared_layout") and self.font_face then
+        G_reader_settings:saveSetting("cre_font", self.font_face)
+    end
     self.ui.doc_settings:saveSetting("font_family_fonts", self.font_family_fonts)
 end
 

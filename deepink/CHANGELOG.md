@@ -6,6 +6,11 @@ Cada versão vira uma pré-release própria no GitHub, com os APKs:
 
 Funciona a partir do Android 4.3. Os ajustes do Deep Immersion (DI) ficam na aba **Deep Ink**, o primeiro ícone do menu de cima (o "p" com a gota).
 
+## Beta 19 — 2026-11-30
+
+- **Um só layout para todos os livros:** o tamanho da letra, as margens, o espaçamento entre linhas, a fonte e os demais ajustes do menu de baixo, feitos em qualquer livro, valem para todos os livros (EPUB e outros formatos de texto). Não há mais configuração por livro nem "definir como padrão".
+- **Letras maiores:** a fileira de tamanhos vai agora de 16 a 56 (antes de 12 a 44). Os botões de ajuste fino continuam permitindo qualquer tamanho.
+
 ## Beta 18 — 2026-11-30
 
 - **Desinstalar apaga tudo:** configurações, estantes, histórico e dados de leitura agora ficam no armazenamento do próprio app (Android/data), que o Android apaga ao desinstalar. Antes ficavam na pasta "koreader" da memória, compartilhada com o KOReader e nunca apagada; era de lá que vinha a estante "Português" com 24 livros. Nada mais é gravado nas pastas dos livros.
