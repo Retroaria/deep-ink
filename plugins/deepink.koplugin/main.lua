@@ -498,6 +498,17 @@ function DeepInk:getMenu()
             UIManager:askForRestart()
         end,
     }
+    items.deepink_swap_buttons = {
+        text = _("Swap page-turn buttons (remote control)"),
+        help_text = _("If the buttons of a Bluetooth remote (e.g. AB Shutter) or the volume keys turn pages the wrong way, swap them here."),
+        checked_func = function() return G_reader_settings:isTrue("input_invert_page_turn_keys") end,
+        keep_menu_open = true,
+        callback = function(touchmenu_instance)
+            local Event = require("ui/event")
+            UIManager:broadcastEvent(Event:new("SwapPageTurnButtons"))
+            if touchmenu_instance then touchmenu_instance:updateItems() end
+        end,
+    }
     items.deepink_reset = {
         text = _("Reset Deep Immersion settings"),
         keep_menu_open = true,

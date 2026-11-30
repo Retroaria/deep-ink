@@ -6,6 +6,10 @@ Cada versão vira uma pré-release própria no GitHub, com os APKs:
 
 Funciona a partir do Android 4.3. Os ajustes do Deep Immersion (DI) ficam na aba **Deep Ink**, o primeiro ícone do menu de cima (o "p" com a gota).
 
+## Beta 15 — 2026-11-30
+
+- **Inverter os botões do controle:** nova opção na aba Deep Ink, *Swap page-turn buttons (remote control)*. Se os botões do controle Bluetooth (AB Shutter) ou as teclas de volume virarem a página no sentido errado, um toque aqui inverte os dois. A escolha fica salva.
+
 ## Beta 14 — 2026-11-30
 
 - **Capítulos pela borda direita:** durante a leitura, deslize a partir da borda direita da tela em direção ao centro para abrir o índice (capítulos) do livro. Pode ser desligado na aba Estantes, em *Swipe from the right edge: chapters*.
