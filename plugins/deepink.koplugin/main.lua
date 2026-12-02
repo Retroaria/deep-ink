@@ -39,6 +39,7 @@ do
     if not FMColl._deepink_wrapped then
         local UIManager = require("ui/uimanager")
         local InfoMessage = require("ui/widget/infomessage")
+        local _ = require("gettext")
         local GestureRange = require("ui/gesturerange")
         local Geom = require("ui/geometry")
         local function homeMode()
