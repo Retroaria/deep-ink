@@ -32,6 +32,10 @@ local REPLACEMENTS = {
 -- Deep Ink's own strings in Portuguese (KOReader's translations don't have
 -- them). Keyed by the English text, as passed to gettext.
 local PT = {
+    ["Edge swipe, lower half: bookshelves"] = "Deslizar da borda, metade de baixo: estantes",
+    ["Edge swipe, upper half: chapters"] = "Deslizar da borda, metade de cima: capítulos",
+    ["Swipe from the left or right edge towards the center, in the lower half of the screen, to open your bookshelves, with the current book's bookshelf first."] = "Deslize da borda esquerda ou direita para o centro, na metade de baixo da tela, para abrir suas estantes, com a estante do livro atual em primeiro lugar.",
+    ["While reading, swipe from the left or right edge towards the center, in the upper half of the screen, to open the book's chapters."] = "Durante a leitura, deslize da borda esquerda ou direita para o centro, na metade de cima da tela, para abrir os capítulos do livro.",
     ["%1 (darkest)"] = "%1 (mais escuro)",
     ["%1 (lightest)"] = "%1 (mais claro)",
     ["%1 gray levels"] = "%1 tons de cinza",

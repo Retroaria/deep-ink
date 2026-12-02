@@ -376,38 +376,43 @@ function DeepInk:showShelvesPanel()
     UIManager:show(dialog)
 end
 
+-- Edge swipes, made for the thumb of the hand holding the phone, mirrored on
+-- both sides: from the left edge towards the center, or from the right edge
+-- towards the center. Upper half: the book's chapters. Lower half: the
+-- bookshelves.
 function DeepInk:registerEdgeSwipe()
     if not self.ui.registerTouchZones then return end
-    self.ui:registerTouchZones({
-        {
-            id = "deepink_shelves_edge_swipe",
-            ges = "swipe",
-            screen_zone = { ratio_x = 0, ratio_y = 0.05, ratio_w = 0.08, ratio_h = 0.9 },
-            overrides = { "paging_swipe", "rolling_swipe", "filemanager_swipe" },
-            handler = function(ges)
-                if ges.direction ~= "east" or not G_reader_settings:nilOrTrue("deep_ink_edge_shelves") then
-                    return false
-                end
-                self:showShelvesPanel()
-                return true
-            end,
-        },
-        {
-            -- Right edge, towards the left: the book's chapters.
-            id = "deepink_toc_edge_swipe",
-            ges = "swipe",
-            screen_zone = { ratio_x = 0.92, ratio_y = 0.05, ratio_w = 0.08, ratio_h = 0.9 },
-            overrides = { "paging_swipe", "rolling_swipe" },
-            handler = function(ges)
-                if ges.direction ~= "west" or not self.ui.toc
-                        or not G_reader_settings:nilOrTrue("deep_ink_edge_toc") then
-                    return false
-                end
-                self.ui.toc:onShowToc()
-                return true
-            end,
-        },
-    })
+    local function chapters()
+        if self.ui.toc and self.ui.document and G_reader_settings:nilOrTrue("deep_ink_edge_toc") then
+            self.ui.toc:onShowToc()
+            return true
+        end
+        return false
+    end
+    local function shelves()
+        if G_reader_settings:nilOrTrue("deep_ink_edge_shelves") then
+            self:showShelvesPanel()
+            return true
+        end
+        return false
+    end
+    local zones = {}
+    for _i, side in ipairs({ { x = 0, dir = "east" }, { x = 0.92, dir = "west" } }) do
+        for _j, half in ipairs({ { y = 0.05, action = chapters, name = "toc" },
+                                 { y = 0.5, action = shelves, name = "shelves" } }) do
+            table.insert(zones, {
+                id = "deepink_edge_" .. side.dir .. "_" .. half.name,
+                ges = "swipe",
+                screen_zone = { ratio_x = side.x, ratio_y = half.y, ratio_w = 0.08, ratio_h = 0.45 },
+                overrides = { "paging_swipe", "rolling_swipe", "filemanager_swipe" },
+                handler = function(ges)
+                    if ges.direction ~= side.dir then return false end
+                    return half.action()
+                end,
+            })
+        end
+    end
+    self.ui:registerTouchZones(zones)
 end
 
 function DeepInk:onPageUpdate()
@@ -781,16 +786,16 @@ function DeepInk:getShelvesMenu()
             end,
         },
         deepink_shelves_edge = {
-            text = _("Swipe from the left edge: bookshelves"),
-            help_text = _("Swipe from the left edge of the screen towards the right to open your bookshelves, with the current book's bookshelf first."),
+            text = _("Edge swipe, lower half: bookshelves"),
+            help_text = _("Swipe from the left or right edge towards the center, in the lower half of the screen, to open your bookshelves, with the current book's bookshelf first."),
             checked_func = function() return G_reader_settings:nilOrTrue("deep_ink_edge_shelves") end,
             callback = function()
                 G_reader_settings:flipNilOrTrue("deep_ink_edge_shelves")
             end,
         },
         deepink_toc_edge = {
-            text = _("Swipe from the right edge: chapters"),
-            help_text = _("While reading, swipe from the right edge of the screen towards the left to open the book's table of contents."),
+            text = _("Edge swipe, upper half: chapters"),
+            help_text = _("While reading, swipe from the left or right edge towards the center, in the upper half of the screen, to open the book's chapters."),
             checked_func = function() return G_reader_settings:nilOrTrue("deep_ink_edge_toc") end,
             callback = function()
                 G_reader_settings:flipNilOrTrue("deep_ink_edge_toc")

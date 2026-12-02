@@ -6,6 +6,12 @@ Cada versão vira uma pré-release própria no GitHub, com os APKs:
 
 Funciona a partir do Android 4.3. Os ajustes do Deep Immersion (DI) ficam na aba **Deep Ink**, o primeiro ícone do menu de cima (o "p" com a gota).
 
+## Beta 24 — 2026-12-02
+
+- **Deslizes pelas bordas pensados para o polegar:** os dois lados agora funcionam igual, espelhados (para quem segura o celular com a mão esquerda ou com a direita). Deslizando da borda para o centro:
+  - **metade de cima da tela →** capítulos do livro;
+  - **metade de baixo da tela →** estantes.
+
 ## Beta 23 — 2026-12-02
 
 - **Desbloqueio pelo deslize corrigido:** em Androids antigos, o pedido de desbloqueio podia se perder e a tela do Deep Ink ficava travada até apertar Voltar. Agora o Deep Ink se afasta e deixa o bloqueio do sistema aparecer na hora; cada deslize pede o desbloqueio de novo.
