@@ -35,7 +35,7 @@ local Immersion = {
 
 Immersion.DEFAULTS = {
     enabled = true,     -- on by default: Deep Ink is about this
-    dpi = 167,          -- simulated pixel density; 0 = native resolution
+    dpi = 300,          -- simulated pixel density; 0 = native resolution
     levels = 16,        -- gray levels
     dither = true,      -- ordered dithering between gray levels
     spread = 50,        -- ink spread, 0-100

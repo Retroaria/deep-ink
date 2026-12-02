@@ -6,6 +6,13 @@ Cada versão vira uma pré-release própria no GitHub, com os APKs:
 
 Funciona a partir do Android 4.3. Os ajustes do Deep Immersion (DI) ficam na aba **Deep Ink**, o primeiro ícone do menu de cima (o "p" com a gota).
 
+## Beta 21 — 2026-12-02
+
+- **Idioma do aparelho:** na primeira abertura, o Deep Ink usa o idioma do Android. Português sem país definido, ou de qualquer país que não seja Portugal, vira português do Brasil (Androids antigos não separam os dois). A troca manual pelo menu continua possível.
+- **Deep Ink em português:** as abas Deep Ink e Estantes, as mensagens e as ajudas do Deep Ink agora têm tradução para português.
+- **Sem aviso de cores:** a mensagem do KOReader sobre "renderização em cores" na primeira abertura foi removida.
+- **Começa em 300 ppi:** a resolução simulada padrão agora é a mais alta (300 ppi). A tela de boas-vindas traz uma dica: para a sensação dos primeiros Kindles, diminua a resolução na aba Deep Ink.
+
 ## Beta 20 — 2026-11-30
 
 - **Sem guia do KOReader:** o "Quickstart guide" (o livro de instruções que o KOReader abria na primeira vez) foi removido do app e do menu. Ao abrir o Deep Ink pela primeira vez, ou depois de reinstalar, a primeira tela é a de boas-vindas do Deep Ink, com o logo e o botão para criar a primeira estante.

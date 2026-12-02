@@ -53,6 +53,8 @@ if not is_cbb_enabled then
     jit.opt.start("loopunroll=45")
 end
 
+-- Deep Ink: first start follows the Android system language.
+require("deepink/locale").apply(G_reader_settings)
 local lang_locale = G_reader_settings:readSetting("language")
 -- Allow quick switching to Arabic for testing RTL/UI mirroring
 if os.getenv("KO_RTL") then lang_locale = "ar" end
@@ -193,19 +195,11 @@ local UIManager = require("ui/uimanager")
 -- Apply developer patches
 userpatch.applyPatches(userpatch.late)
 
--- Inform once about color rendering on newly supported devices
--- (there are some android devices that may not have a color screen,
--- and we are not (yet?) able to guess that fact)
+-- Deep Ink: color rendering stays on silently on color screens (no
+-- first-run notice); Deep Immersion decides how the page looks.
 if Device:hasColorScreen() and not G_reader_settings:has("color_rendering") then
-    -- enable it to prevent further display of this message
     G_reader_settings:makeTrue("color_rendering")
-    local InfoMessage = require("ui/widget/infomessage")
-    UIManager:show(InfoMessage:new{
-        text = _("Documents will be rendered in color on this device.\nIf your device is grayscale, you can disable color rendering in the screen sub-menu for reduced memory usage."),
-    })
 end
-
--- Conversely, if color is enabled on a Grayscale screen (e.g., after importing settings from a color device), warn that it'll break stuff and adversely affect performance.
 if G_reader_settings:isTrue("color_rendering") and not Device:hasColorScreen() then
     local ConfirmBox = require("ui/widget/confirmbox")
     UIManager:show(ConfirmBox:new{

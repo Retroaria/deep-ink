@@ -32,11 +32,13 @@ local TEXT = {
         title = "Welcome to Deep Ink",
         body = "Each bookshelf is a folder on your device.\n\nPut your books in folders, one folder per bookshelf (for example “Portuguese”, “English”). Choose a folder and it becomes a bookshelf with the same name and all its books.\n\nTo add a book later, just copy it into the folder.",
         button = "Create your first bookshelf",
+        note = "Tip: Deep Ink starts at 300 ppi. For the feel of the first Kindles and older e-ink screens, lower the resolution in the Deep Ink tab (the first icon of the top menu).",
     },
     pt = {
         title = "Bem-vindo ao Deep Ink",
         body = "Cada estante é uma pasta do seu aparelho.\n\nColoque seus livros em pastas, uma pasta para cada estante (por exemplo “Português”, “Inglês”). Escolha uma pasta e ela vira uma estante com o mesmo nome e todos os livros dela.\n\nPara adicionar um livro depois, é só copiá-lo para a pasta.",
         button = "Criar a primeira estante",
+        note = "Dica: o Deep Ink começa em 300 ppi. Para a sensação dos primeiros Kindles e das telas e-ink antigas, diminua a resolução na aba Deep Ink (o primeiro ícone do menu de cima).",
     },
 }
 
@@ -90,6 +92,19 @@ function Welcome:init()
         callback = function()
             if self.on_create then self.on_create() end
         end,
+    })
+    table.insert(group, VerticalSpan:new{ width = Screen:scaleBySize(28) })
+    table.insert(group, FrameContainer:new{
+        bordersize = Screen:scaleBySize(1),
+        radius = Screen:scaleBySize(6),
+        padding = Screen:scaleBySize(10),
+        background = Blitbuffer.COLOR_LIGHT_GRAY,
+        TextBoxWidget:new{
+            text = t.note,
+            face = Font:getFace("infofont", 16),
+            width = content_w - Screen:scaleBySize(22),
+            alignment = "center",
+        },
     })
 
     self[1] = FrameContainer:new{
