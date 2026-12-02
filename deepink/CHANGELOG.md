@@ -6,6 +6,12 @@ Cada versão vira uma pré-release própria no GitHub, com os APKs:
 
 Funciona a partir do Android 4.3. Os ajustes do Deep Immersion (DI) ficam na aba **Deep Ink**, o primeiro ícone do menu de cima (o "p" com a gota).
 
+## Beta 23 — 2026-12-02
+
+- **Desbloqueio pelo deslize corrigido:** em Androids antigos, o pedido de desbloqueio podia se perder e a tela do Deep Ink ficava travada até apertar Voltar. Agora o Deep Ink se afasta e deixa o bloqueio do sistema aparecer na hora; cada deslize pede o desbloqueio de novo.
+- **Sem aviso ao mudar as margens:** o menu de baixo não some mais nem mostra "Margens definidas…" ao ajustar margens (nem outros ajustes de leitura); a página muda por trás, na hora.
+- **Sem "Abrindo arquivo…":** a mensagem rápida do KOReader ao abrir um livro (inclusive ao reabrir o app no livro onde você parou) foi removida.
+
 ## Beta 22 — 2026-12-02
 
 - **Abertura sem tela preta:** enquanto o app carrega, aparece o logo do Deep Ink sobre o cinza do papel e-ink, em vez da tela preta (e do ícone do KOReader sobre fundo branco).

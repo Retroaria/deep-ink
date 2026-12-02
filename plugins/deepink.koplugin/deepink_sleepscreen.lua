@@ -168,7 +168,7 @@ function SleepWidget:onCloseWidget()
 end
 
 function SleepWidget:unlock()
-    if self.unlocking then return true end
+    -- Every swipe asks again: a request can be lost (e.g. old Android).
     if not SleepScreen:isLocked() then
         SleepScreen:hide()
         return true
@@ -182,19 +182,18 @@ function SleepWidget:unlock()
     -- PIN/fingerprint: close as soon as Android reports the device unlocked.
     -- Checked quickly at first, then less often; also on resume (see hook).
     self.unlocking = true
+    if self.check then UIManager:unschedule(self.check) end
     local tries = 0
-    local function check()
+    self.check = function()
         tries = tries + 1
         if not SleepScreen.widget then return end
         if not SleepScreen:isLocked() then
             SleepScreen:hide()
         elseif tries < 200 then
-            UIManager:scheduleIn(tries < 30 and 0.1 or 0.5, check)
-        else
-            self.unlocking = false
+            UIManager:scheduleIn(tries < 30 and 0.1 or 0.5, self.check)
         end
     end
-    UIManager:scheduleIn(0.1, check)
+    UIManager:scheduleIn(0.1, self.check)
     return true
 end
 
@@ -222,8 +221,13 @@ end
 
 function SleepScreen:hide()
     if not self.widget then return end
+    if self.widget.check then UIManager:unschedule(self.widget.check) end
     UIManager:close(self.widget)
     self.widget = nil
+    -- Old Android: show-when-locked was turned off to unlock; turn it back on.
+    if G_reader_settings:nilOrTrue("deep_ink_sleep_screen") then
+        self:setShowWhenLocked(true)
+    end
 end
 
 return SleepScreen

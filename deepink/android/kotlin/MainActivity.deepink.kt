@@ -22,6 +22,10 @@
                 val km = getSystemService(Context.KEYGUARD_SERVICE) as android.app.KeyguardManager
                 km.requestDismissKeyguard(this, null)
             } else {
+                // Older Android: step aside so the system lock screen (PIN,
+                // pattern or swipe) comes to the front; Lua turns
+                // show-when-locked back on once the device is unlocked.
+                window.clearFlags(WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED)
                 window.addFlags(WindowManager.LayoutParams.FLAG_DISMISS_KEYGUARD)
             }
         }

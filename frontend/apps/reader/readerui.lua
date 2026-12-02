@@ -712,7 +712,7 @@ function ReaderUI:showReaderCoroutine(file, provider, seamless)
     UIManager:show(InfoMessage:new{
         text = T(_("Opening file '%1'."), BD.filepath(filemanagerutil.abbreviate(file))),
         timeout = 0.0,
-        invisible = seamless,
+        invisible = true, -- Deep Ink: no "Opening file" flash message
     })
     -- doShowReader might block for a long time, so force repaint here
     UIManager:forceRePaint()

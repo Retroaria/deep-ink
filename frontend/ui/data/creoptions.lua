@@ -159,7 +159,6 @@ This is disabled in scroll mode. Switching from page mode with two columns to sc
                     G_defaults:readSetting("DCREREADER_CONFIG_H_MARGIN_SIZES_X_HUGE"),
                     G_defaults:readSetting("DCREREADER_CONFIG_H_MARGIN_SIZES_XX_HUGE"),
                 },
-                hide_on_apply = true,
                 name_text_hold_callback = optionsutil.showValuesHMargins,
                 more_options = true,
                 more_options_param = {
@@ -184,7 +183,6 @@ This is disabled in scroll mode. Switching from page mode with two columns to sc
                 event = "SyncPageTopBottomMargins",
                 args = {false, true},
                 args_differ = true, -- args differ from values
-                hide_on_apply = true,
                 name_text_hold_callback = optionsutil.showValues,
                 help_text = _([[Keep top and bottom margins synchronized.
 - 'off' allows different top and bottom margins.
@@ -221,7 +219,6 @@ In the top menu → Settings → Status bar, you can choose whether the bottom m
                     G_defaults:readSetting("DCREREADER_CONFIG_T_MARGIN_SIZES_X_HUGE"),
                     G_defaults:readSetting("DCREREADER_CONFIG_T_MARGIN_SIZES_XX_HUGE"),
                 },
-                hide_on_apply = true,
                 name_text_hold_callback = optionsutil.showValues,
                 name_text_unit = true,
                 more_options = true,
@@ -274,7 +271,6 @@ In the top menu → Settings → Status bar, you can choose whether the bottom m
                     G_defaults:readSetting("DCREREADER_CONFIG_B_MARGIN_SIZES_X_HUGE"),
                     G_defaults:readSetting("DCREREADER_CONFIG_B_MARGIN_SIZES_XX_HUGE"),
                 },
-                hide_on_apply = true,
                 name_text_hold_callback = optionsutil.showValues,
                 name_text_unit = true,
                 help_text = _([[In the top menu → Settings → Status bar, you can choose whether the bottom margin applies from the bottom of the screen, or from above the status bar.]]),
