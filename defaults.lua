@@ -100,7 +100,7 @@ DKOPTREADER_CONFIG_DOC_DEFAULT_LANG_CODE = "eng",          -- that have filename
 -- crereader font sizes
 -- feel free to add more entries in this list
 DCREREADER_CONFIG_FONT_SIZES = {16, 20, 22, 24, 26, 28, 30, 34, 38, 44, 50, 56},  -- Deep Ink: option range from 16 to 56 (was 12 to 44)
-DCREREADER_CONFIG_DEFAULT_FONT_SIZE = 22,    -- default font size
+DCREREADER_CONFIG_DEFAULT_FONT_SIZE = 50,    -- default font size (Deep Ink: 50, was 22)
 
 -- crereader margin sizes
 -- horizontal margins {left, right} in (relative) pixels

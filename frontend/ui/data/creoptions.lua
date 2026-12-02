@@ -145,8 +145,8 @@ This is disabled in scroll mode. Switching from page mode with two columns to sc
                     G_defaults:readSetting("DCREREADER_CONFIG_H_MARGIN_SIZES_X_HUGE"),
                     G_defaults:readSetting("DCREREADER_CONFIG_H_MARGIN_SIZES_XX_HUGE"),
                 },
-                default_pos = 2,
-                default_value = G_defaults:readSetting("DCREREADER_CONFIG_H_MARGIN_SIZES_MEDIUM"),
+                default_pos = 6, -- Deep Ink default
+                default_value = G_defaults:readSetting("DCREREADER_CONFIG_H_MARGIN_SIZES_XXX_LARGE"),
                 event = "SetPageHorizMargins",
                 args = {
                     G_defaults:readSetting("DCREREADER_CONFIG_H_MARGIN_SIZES_SMALL"),
@@ -205,8 +205,8 @@ In the top menu → Settings → Status bar, you can choose whether the bottom m
                     G_defaults:readSetting("DCREREADER_CONFIG_T_MARGIN_SIZES_X_HUGE"),
                     G_defaults:readSetting("DCREREADER_CONFIG_T_MARGIN_SIZES_XX_HUGE"),
                 },
-                default_pos = 3,
-                default_value = G_defaults:readSetting("DCREREADER_CONFIG_T_MARGIN_SIZES_LARGE"),
+                default_pos = 5, -- Deep Ink default
+                default_value = G_defaults:readSetting("DCREREADER_CONFIG_T_MARGIN_SIZES_XX_LARGE"),
                 event = "SetPageTopMargin",
                 args = {
                     G_defaults:readSetting("DCREREADER_CONFIG_T_MARGIN_SIZES_SMALL"),
@@ -257,8 +257,8 @@ In the top menu → Settings → Status bar, you can choose whether the bottom m
                     G_defaults:readSetting("DCREREADER_CONFIG_B_MARGIN_SIZES_X_HUGE"),
                     G_defaults:readSetting("DCREREADER_CONFIG_B_MARGIN_SIZES_XX_HUGE"),
                 },
-                default_pos = 3,
-                default_value = G_defaults:readSetting("DCREREADER_CONFIG_B_MARGIN_SIZES_LARGE"),
+                default_pos = 6, -- Deep Ink default
+                default_value = G_defaults:readSetting("DCREREADER_CONFIG_B_MARGIN_SIZES_XXX_LARGE"),
                 event = "SetPageBottomMargin",
                 args = {
                     G_defaults:readSetting("DCREREADER_CONFIG_B_MARGIN_SIZES_SMALL"),

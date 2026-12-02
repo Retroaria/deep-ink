@@ -38,6 +38,7 @@ do
     local FMColl = require("apps/filemanager/filemanagercollection")
     if not FMColl._deepink_wrapped then
         local UIManager = require("ui/uimanager")
+        local InfoMessage = require("ui/widget/infomessage")
         local GestureRange = require("ui/gesturerange")
         local Geom = require("ui/geometry")
         local function homeMode()
@@ -122,6 +123,17 @@ do
                     if coll_self.booklist_menu then
                         UIManager:close(m)
                         coll_self.coll_list = nil
+                        return true
+                    end
+                    -- Back twice to leave, like Android apps: the first press
+                    -- only says so.
+                    local now = os.time()
+                    if not m.deepink_exit_armed or now - m.deepink_exit_armed > 3 then
+                        m.deepink_exit_armed = now
+                        UIManager:show(InfoMessage:new{
+                            text = _("Press Back again to exit"),
+                            timeout = 2,
+                        })
                         return true
                     end
                     local ui = coll_self.ui

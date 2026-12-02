@@ -6,6 +6,13 @@ Cada versão vira uma pré-release própria no GitHub, com os APKs:
 
 Funciona a partir do Android 4.3. Os ajustes do Deep Immersion (DI) ficam na aba **Deep Ink**, o primeiro ícone do menu de cima (o "p" com a gota).
 
+## Beta 25 — 2026-12-02
+
+- **Layout padrão de leitura:** letra tamanho **50**; margens esquerda/direita no **6º** bloco, superior no **5º** e inferior no **6º**. Qualquer ajuste feito num livro continua valendo para todos.
+- **Botão Voltar no livro:** fecha o livro e volta para a estante dele, sem "Histórico de localizações vazio" e sem a pergunta para sair.
+- **Botão Voltar nas estantes:** o primeiro toque avisa "Toque Voltar mais uma vez para sair"; o segundo fecha o app, sem caixa de confirmação.
+- **Sem "Banco de dados atualizado":** as mensagens do KOReader sobre banco de dados de livros e de estatísticas na primeira abertura foram removidas.
+
 ## Beta 24 — 2026-12-02
 
 - **Deslizes pelas bordas pensados para o polegar:** os dois lados agora funcionam igual, espelhados (para quem segura o celular com a mão esquerda ou com a direita). Deslizando da borda para o centro:

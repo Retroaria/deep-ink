@@ -42,6 +42,13 @@ function Defaults.apply(settings)
         settings:saveSetting("document_metadata_folder", "dir")
     end
 
+    -- Back button in a book: close it and return to its bookshelf (no
+    -- "Location history is empty", no "Exit KOReader?").
+    if not settings:isTrue("deep_ink_default_back") then
+        settings:saveSetting("back_in_reader", "filebrowser")
+        settings:makeTrue("deep_ink_default_back")
+    end
+
     -- Start where the user left off (book, bookshelf or file browser).
     if not settings:isTrue("deep_ink_default_start") then
         local start_with = settings:readSetting("start_with")
