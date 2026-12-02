@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Deep Ink: e-ink paper gray with the Deep Ink logo, shown while the app starts. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@color/deepink_splash_background"/>
+    <item>
+        <bitmap android:src="@drawable/deepink_splash_logo" android:gravity="center" />
+    </item>
+</layer-list>

@@ -287,6 +287,7 @@ else
         local ReaderUI = require("apps/reader/readerui")
         -- Instantiate RD
         ReaderUI:showReader(last_file)
+        require("deepink/boot").run() -- Deep Ink start-up splash and blink
         exit_code = UIManager:run()
     else
         local FileManager = require("apps/filemanager/filemanager")
@@ -313,6 +314,7 @@ else
             -- Deep Ink: the bookshelves are home, not Android's folders.
             FileManager.instance.collections:onShowCollList()
         end
+        require("deepink/boot").run() -- Deep Ink start-up splash and blink
         exit_code = UIManager:run()
     end
 end

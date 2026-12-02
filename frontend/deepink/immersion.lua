@@ -445,6 +445,43 @@ function Immersion:install(screen)
     local imm = self
     local orig_updateWindow = screen._updateWindow
 
+    -- Locks the window, writes one frame, posts it.
+    local function post(c, frame)
+        local buffer = ffi.new("ANativeWindow_Buffer[1]")
+        if android.lib.ANativeWindow_lock(android.app.window, buffer, nil) < 0 then
+            android.LOGW("Deep Ink: unable to lock window buffer")
+            return true
+        end
+        local fmt = buffer[0].format
+        local is565 = fmt == C.WINDOW_FORMAT_RGB_565
+        local ok, err
+        if is565 or fmt == C.WINDOW_FORMAT_RGBA_8888 or fmt == C.WINDOW_FORMAT_RGBX_8888 then
+            ok, err = pcall(imm.present, imm, c, frame, buffer[0], is565)
+        else
+            ok, err = false, "unsupported window format " .. tostring(fmt)
+        end
+        android.lib.ANativeWindow_unlockAndPost(android.app.window)
+        return ok, err
+    end
+
+
+    --- Kindle-like start-up blink: the current frame turns negative and back,
+    --- twice. Used once, right after the start-up splash is drawn.
+    function imm:bootBlink()
+        local c = imm.cache
+        if not (imm.settings.enabled and c and c.has_prev) or android.app.window == nil then
+            return
+        end
+        local n = c.lw * c.lh
+        local neg = c.mix
+        for i = 0, n - 1 do neg[i] = 255 - c.cur[i] end
+        local steps = { { neg, 140 }, { c.cur, 140 }, { neg, 90 }, { c.cur, 0 } }
+        for _, step in ipairs(steps) do
+            if not post(c, step[1]) then return end
+            if step[2] > 0 then usleep(step[2] * 1000) end
+        end
+    end
+
     screen._updateWindow = function(fb)
         if not imm.settings.enabled then
             return orig_updateWindow(fb)
@@ -461,25 +498,6 @@ function Immersion:install(screen)
         local turn = imm.pending_turn
         imm.pending_turn = false
         local flash = turn and imm:flashDue()
-
-        -- Locks the window, writes one frame, posts it.
-        local function post(c, frame)
-            local buffer = ffi.new("ANativeWindow_Buffer[1]")
-            if android.lib.ANativeWindow_lock(android.app.window, buffer, nil) < 0 then
-                android.LOGW("Deep Ink: unable to lock window buffer")
-                return true
-            end
-            local fmt = buffer[0].format
-            local is565 = fmt == C.WINDOW_FORMAT_RGB_565
-            local ok, err
-            if is565 or fmt == C.WINDOW_FORMAT_RGBA_8888 or fmt == C.WINDOW_FORMAT_RGBX_8888 then
-                ok, err = pcall(imm.present, imm, c, frame, buffer[0], is565)
-            else
-                ok, err = false, "unsupported window format " .. tostring(fmt)
-            end
-            android.lib.ANativeWindow_unlockAndPost(android.app.window)
-            return ok, err
-        end
 
         local function run()
             local c = imm:compute(ext_bb, tonumber(ext_bb.w), tonumber(ext_bb.h), fb:getDPI())

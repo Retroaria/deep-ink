@@ -14,6 +14,11 @@ GRADLE="${LAUNCHER}/app/build.gradle"
 sed -i 's/applicationId "org.koreader.launcher"/applicationId "io.github.retroaria.deepink"/' "${GRADLE}"
 sed -i "/applicationIdSuffix = '.fdroid'/d" "${GRADLE}"
 
+# Start-up: e-ink gray with the Deep Ink logo instead of a black window.
+sed -i 's/window.setBackgroundDrawableResource(android.R.color.black)/window.setBackgroundDrawableResource(R.drawable.splash_icon)/' \
+    "${LAUNCHER}/app/src/main/java/org/koreader/launcher/MainActivity.kt"
+grep -c 'R.drawable.splash_icon' "${LAUNCHER}/app/src/main/java/org/koreader/launcher/MainActivity.kt"
+
 # Version shown inside the app (Deep Ink tab > About Deep Ink).
 cp -v "${ROOT}/deepink/VERSION" "${ROOT}/plugins/deepink.koplugin/version.txt"
 

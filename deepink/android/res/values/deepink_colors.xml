@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="deepink_icon_background">#E6D6B5</color>
+    <color name="deepink_splash_background">#D2D2CE</color>
 </resources>
